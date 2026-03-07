@@ -122,7 +122,7 @@
               <div class="col-lg-4" style="margin: 0 auto 30px auto;padding:10px 30px;">
                 <div class="abtdata">
                   <p>
-                    Since running after web technologies nearly 7 years
+                    Since running after web technologies nearly <span id="experience-years"></span> years
                     ago, i've been inspired in creating lucid and minimal
                     designs for the pleasent surfing experience of the user.
                     I've worked for a number of retail enterprices, startups and
@@ -254,17 +254,17 @@
 
         <div class="container">
           <div class="row">
-          <div class="col-sm-6">
+            <div class="col-sm-6">
               <figure class="snip1321">
                 <div
                   class="imghold"
-                  style="background-image: url(./src//cairosketches.png)"
+                  style="background-image: url(./src//ardot.png)"
                 ></div>
                 <figcaption>
-                  <h4>Cairo sketches</h4>
-                  <h2>A website for Interior & architechture firm</h2>
-                </figcaption>
-                <a href="https://www.cairosketches.com" target="_blank"></a>
+                  <h4>ardot.in</h4>
+                  <h2>Ardot studio, Nimalbur</h2>
+                </figcaption> 
+                <a href="https://ardot.in/" target="_blank"></a>
               </figure>
             </div>
             <div class="col-sm-6">
@@ -274,8 +274,8 @@
                   style="background-image: url(./src//revotrips.png)"
                 ></div>
                 <figcaption>
-                  <h4>Revo trips</h4>
-                  <h2>A website for tourism firm</h2>
+                  <h4>revotrips.com</h4>
+                  <h2>Revotrips, travel & tourism UAE</h2>
                 </figcaption>
                 <a href="https://www.revotrips.com/" target="_blank"></a>
               </figure>
@@ -286,41 +286,39 @@
               <figure class="snip1321">
                 <div
                   class="imghold"
-                  style="background-image: url(./src//Civilsolver.jpg)"
+                  style="background-image: url(./src//spice-bin.png)"
                 ></div>
                 <figcaption>
-                  <h4>Civil solver</h4>
-                  <h2>A tool for civil engineers (JavaScript)</h2>
+                  <h4>Spice bin</h4>
+                  <h2>Spices firms</h2>
                 </figcaption>
-                <a href="https://mhdroshan.github.io/Civil-solver/" target="_blank"></a>
+                <a href="https://www.spiceindiaofficial.com" target="_blank"></a>
               </figure>
             </div>
             <div class="col-sm-6">
               <figure class="snip1321">
                 <div
                   class="imghold"
-                  style="background-image: url(./src/dstacations.png)"
+                  style="background-image: url(./src//cairosketches.png)"
                 ></div>
                 <figcaption>
-                  <h4>Dstaycations</h4>
-                  <h2>Kochi,Kerala (Wordpress)</h2>
+                  <h4>cairosketches.com</h4>
+                  <h2>Cairosketches studios, UAE</h2>
                 </figcaption>
-                <a href="https://dstaycations.com" target="_blank"></a>
+                <a href="https://www.cairosketches.com" target="_blank"></a>
               </figure>
             </div>
-          </div>
-          <div class="row">
             <div class="col-sm-6">
               <figure class="snip1321">
                 <div
                   class="imghold"
-                  style="background-image: url(./src/uzzac.png)"
+                  style="background-image: url(./src/db-fried.png)"
                 ></div>
                 <figcaption>
-                  <h4>UZACC</h4>
-                  <h2>Accounting Software (PHP Laravel)</h2>
+                  <h4>dbfried.com</h4>
+                  <h2>Fried chicken brand</h2>
                 </figcaption>
-                <a href="https://uzacc2.brandingsparrow.com" target="_blank"></a>
+                <a href="https://dbfried.com" target="_blank"></a>
               </figure>
             </div>
             <div class="col-sm-6">
@@ -330,13 +328,12 @@
                   style="background-image: url(./src/reighnier.jpg)"
                 ></div>
                 <figcaption>
-                  <h4>reighnier</h4>
-                  <h2>Kochi, Kerala (Html)</h2>
+                  <h4>reighnier.com</h4>
+                  <h2>Reighnier Engineering, Kochi</h2>
                 </figcaption>
                 <a href="https://www.reighnier.com/" target="_blank"></a>
               </figure>
             </div>
-          </div>
         </div>
       </div>
       <div class="view-more-container">
@@ -733,11 +730,21 @@
 // Your birthday: January 11, 1996
 const myAge = calculateAge('1996-01-11');
 
+// Calculate experience years starting from 2017
+const startYear = 2017;
+const currentYear = new Date().getFullYear();
+const expYears = currentYear - startYear;
+
 // Append age to div with class "my-age"
 document.addEventListener('DOMContentLoaded', () => {
   const ageDiv = document.querySelector('.my-age');
   if (ageDiv) {
     ageDiv.textContent = myAge;
+  }
+  
+  const expSpan = document.getElementById('experience-years');
+  if (expSpan) {
+    expSpan.textContent = expYears;
   }
 });
 
