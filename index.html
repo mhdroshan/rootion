@@ -837,8 +837,10 @@ document.addEventListener('DOMContentLoaded', () => {
     </script>
     <style>
       /* Hide default cursor globally */
-      * {
-        cursor: none !important;
+      @media (hover: hover) and (pointer: fine) {
+        * {
+          cursor: none !important;
+        }
       }
       
       /* Magnetic elements smooth return */
@@ -860,7 +862,7 @@ document.addEventListener('DOMContentLoaded', () => {
       document.addEventListener('DOMContentLoaded', () => {
         // 1. Create the Cursor Element
         const cursor = document.createElement('div');
-        cursor.className = 'fixed top-0 left-0 w-6 h-6 bg-white rounded-full pointer-events-none z-[9999] mix-blend-difference will-change-transform flex items-center justify-center';
+        cursor.className = 'fixed top-0 left-0 w-6 h-6 bg-white rounded-full pointer-events-none z-[9999] mix-blend-difference will-change-transform flex items-center justify-center hidden md:flex';
         document.body.appendChild(cursor);
 
         // 2. State Variables
@@ -957,6 +959,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // 7. Render Loop (requestAnimationFrame)
         const render = () => {
+          const isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || window.innerWidth <= 768;
+
           cursorX = lerp(cursorX, mouseX, 0.15);
           cursorY = lerp(cursorY, mouseY, 0.15);
           
@@ -975,7 +979,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const dy = Math.max(currentTop - mouseY, 0, mouseY - currentBottom);
             const distance = Math.sqrt(dx*dx + dy*dy);
             
-            if (distance < 50) {
+            if (distance < 50 && !isTouch) {
               if (item.isMagnetic) {
                 const distX = mouseX - centerX;
                 const distY = mouseY - centerY;
@@ -1037,9 +1041,48 @@ document.addEventListener('DOMContentLoaded', () => {
               el.style.transform = `translate3d(${moveX}px, ${moveY}px, 0)`;
             }
           });
-          
+
           requestAnimationFrame(render);
         };
+
+        // 10. Technologies Slider Mobile Logic
+        const techContainer = document.querySelector('.tech-slider-container');
+        const techSlider = document.querySelector('.tech-slider');
+        
+        if (techContainer && techSlider) {
+          const isMobile = () => window.innerWidth <= 768;
+          let isUserTouching = false;
+          let autoScrollSpeed = 0.5;
+
+          const resetScroll = () => {
+            const halfWidth = techSlider.offsetWidth / 2;
+            if (techContainer.scrollLeft >= halfWidth) {
+              techContainer.scrollLeft -= halfWidth;
+            } else if (techContainer.scrollLeft <= 0) {
+              techContainer.scrollLeft += halfWidth;
+            }
+          };
+
+          const handleAutoScroll = () => {
+            if (isMobile() && !isUserTouching) {
+              techContainer.scrollLeft += autoScrollSpeed;
+              resetScroll();
+            }
+          };
+
+          techContainer.addEventListener('scroll', () => {
+            if (isMobile()) resetScroll();
+          });
+
+          techContainer.addEventListener('touchstart', () => isUserTouching = true, { passive: true });
+          techContainer.addEventListener('touchend', () => isUserTouching = false, { passive: true });
+
+          const sliderLoop = () => {
+            handleAutoScroll();
+            requestAnimationFrame(sliderLoop);
+          };
+          sliderLoop();
+        }
         
         requestAnimationFrame(render);
       });

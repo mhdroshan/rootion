@@ -1057,7 +1057,7 @@ figure.snip1321.hover:after {
 
 @media (max-width: 768px) {
   .hero-solid-text, .hero-outline-text {
-    font-size: 14vw;
+    font-size: 13vw;
   }
   .hero-footer {
     flex-direction: column;
@@ -1246,6 +1246,16 @@ a.navbar-brand{
   position: relative;
   padding: 20px 0;
   margin: 20px auto 0px auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 768px) {
+  .tech-slider-container {
+    overflow-x: auto;
+  }
+  .tech-slider-container::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 .tech-slider-container::before,
@@ -1272,6 +1282,12 @@ a.navbar-brand{
 .tech-slider {
   display: inline-flex;
   animation: slide 35s linear infinite;
+}
+
+@media (max-width: 768px) {
+  .tech-slider {
+    animation: none;
+  }
 }
 
 .tech-slider:hover {
