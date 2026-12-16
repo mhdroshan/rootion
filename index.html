@@ -963,7 +963,7 @@
                 required
                 id="messagebox"
                 class="inputs"
-                rows="3"
+                rows="5"
                 placeholder="Tell me about your project..."
               ></textarea>
               <button type="submit" class="cvdown send-btn">Send</button>
@@ -972,12 +972,56 @@
         </div>
       </div>
 
-      <!-- Minimal Footer -->
+      <!-- Footer -->
       <footer class="site-footer">
-        <div class="container site-footer-inner">
-          <span class="footer-brand">ro_otion <span class="footer-muted">· Designed &amp; Vibe-Coded by Roshan</span></span>
-          <span class="footer-shortcut">Press <kbd class="cmd-kbd">⌘K</kbd> for quick jump</span>
-          <a href="#" class="back-to-top" aria-label="Back to top">Back to top ↑</a>
+        <div class="container">
+          <a
+            href="https://mhdroshan.github.io/zerocrewmedia"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-promo-card"
+            aria-label="Visit Zero Crew Media — AI videos created by Roshan (opens in a new tab)"
+          >
+            <div class="footer-promo-logo-wrap">
+              <img
+                src="./src/zero-crew-media-logo.png"
+                alt="Zero Crew Media logo"
+                class="footer-promo-logo"
+                width="42"
+                height="42"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="footer-promo-copy">
+              <span class="footer-promo-eyebrow">Side Project · AI Videos</span>
+              <span class="footer-promo-title">Zero Crew Media</span>
+              <span class="footer-promo-desc">A dedicated home for all the AI videos I&rsquo;ve created.</span>
+            </div>
+            <span class="footer-promo-cta">
+              Watch Videos
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </span>
+          </a>
+
+          <div class="site-footer-inner">
+            <span class="footer-brand">ro_otion <span class="footer-muted">· Designed &amp; Vibe-Coded by Roshan</span></span>
+            <span class="footer-shortcut">Press <kbd class="cmd-kbd">⌘K</kbd> for quick jump</span>
+            <a href="#" class="back-to-top" aria-label="Back to top">Back to top ↑</a>
+          </div>
         </div>
       </footer>
     </div>
@@ -1274,7 +1318,8 @@ document.addEventListener('DOMContentLoaded', () => {
               el.classList.contains('filter-pill') ||
               el.classList.contains('process-step') ||
               el.classList.contains('cmd-trigger-btn') ||
-              el.classList.contains('hero-scroll-cue');
+              el.classList.contains('hero-scroll-cue') ||
+              el.classList.contains('footer-promo-card');
             
             if (!skipMagnetic) {
               el.classList.add('magnetic');

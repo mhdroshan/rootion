@@ -2044,11 +2044,184 @@ figure.snip1321:hover figcaption h2 {
   color: var(--accent);
 }
 
-/* --- Minimal Footer --- */
+/* --- Footer --- */
 .site-footer {
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 26px 0;
+  padding: 34px 0 26px;
   margin-top: 40px;
+}
+
+.footer-promo-card {
+  --zcm-accent: #3dc1da;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: 720px;
+  margin: 0 auto 28px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    rgba(61, 193, 218, 0.09) 0%,
+    rgba(255, 255, 255, 0.03) 55%,
+    rgba(255, 255, 255, 0.015) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: inherit;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s var(--ease-out-expo),
+    border-color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.footer-promo-card:hover,
+.footer-promo-card:focus-visible {
+  color: inherit;
+  text-decoration: none;
+  border-color: rgba(61, 193, 218, 0.48);
+  box-shadow: 0 14px 34px -16px rgba(61, 193, 218, 0.48);
+  transform: translateY(-2px);
+}
+
+.footer-promo-card:active {
+  transform: scale(0.99);
+}
+
+.footer-promo-logo-wrap {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(61, 193, 218, 0.2),
+    rgba(10, 22, 30, 0.7)
+  );
+  border: 1px solid rgba(61, 193, 218, 0.28);
+  transition: transform 0.3s var(--ease-out-expo), border-color 0.25s ease;
+}
+
+.footer-promo-card:hover .footer-promo-logo-wrap,
+.footer-promo-card:focus-visible .footer-promo-logo-wrap {
+  transform: scale(1.06);
+  border-color: rgba(61, 193, 218, 0.62);
+}
+
+.footer-promo-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.footer-promo-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.footer-promo-eyebrow {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5ad0e8;
+}
+
+.footer-promo-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #f5f5f5;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.footer-promo-desc {
+  font-size: 0.84rem;
+  font-weight: 300;
+  color: #a8a8a8;
+  line-height: 1.45;
+}
+
+.footer-promo-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(61, 193, 218, 0.36);
+  background: rgba(61, 193, 218, 0.1);
+  color: #dcf7fc;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+
+.footer-promo-cta svg {
+  transition: transform 0.22s var(--ease-out-expo);
+}
+
+.footer-promo-card:hover .footer-promo-cta,
+.footer-promo-card:focus-visible .footer-promo-cta {
+  background: var(--zcm-accent);
+  border-color: var(--zcm-accent);
+  color: #091318;
+}
+
+.footer-promo-card:hover .footer-promo-cta svg,
+.footer-promo-card:focus-visible .footer-promo-cta svg {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 600px) {
+  .footer-promo-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 14px;
+    padding: 15px;
+  }
+
+  .footer-promo-logo-wrap {
+    width: 50px;
+    height: 50px;
+    padding: 7px;
+  }
+
+  .footer-promo-cta {
+    grid-column: 1 / -1;
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-promo-card,
+  .footer-promo-logo-wrap,
+  .footer-promo-cta,
+  .footer-promo-cta svg {
+    transition: none;
+  }
+
+  .footer-promo-card:hover,
+  .footer-promo-card:focus-visible,
+  .footer-promo-card:active,
+  .footer-promo-card:hover .footer-promo-logo-wrap,
+  .footer-promo-card:focus-visible .footer-promo-logo-wrap,
+  .footer-promo-card:hover .footer-promo-cta svg,
+  .footer-promo-card:focus-visible .footer-promo-cta svg {
+    transform: none;
+  }
 }
 
 .site-footer-inner {
@@ -2057,6 +2230,8 @@ figure.snip1321:hover figcaption h2 {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
   font-size: 0.85rem;
   color: #9e9e9e;
 }

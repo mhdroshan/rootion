@@ -351,15 +351,42 @@ document.addEventListener('DOMContentLoaded', () => {
    * ---------------------------------------------------------------------- */
   const inquiryChips = document.querySelectorAll('.inquiry-chip');
   const messageBox = document.getElementById('messagebox');
+  const topicMessages = {
+    'Website Redesign':
+      "Hey Roshan! Really liked your work. I'm looking to give my website a fresh redesign and wanted to chat about what you have in mind and see if you're free to help out.",
+    'AI Web App':
+      "Hey Roshan! I've got an idea for an AI web app I'd love to bring to life. Would be awesome to bounce a few thoughts around and see how we could build it together.",
+    'UI/UX Audit':
+      "Hey Roshan! I'd love to get your eyes on my product for a quick UI/UX audit. Hoping to polish up the flow and make things feel smoother—let me know if you're up for it!",
+    'Freelance Collab':
+      "Hey Roshan! Really dig your style and thought it'd be cool to team up on a freelance project. Let me know what your schedule looks like and if you'd be open to a quick chat.",
+  };
+  const getTopicMessage = (topic) =>
+    topicMessages[topic] ||
+    `Hey Roshan! I'd love to chat about a ${topic.toLowerCase()} project I have in mind. Let me know if you're free to talk through some ideas!`;
+  const knownTemplates = Array.from(inquiryChips)
+    .map((chip) => chip.getAttribute('data-topic'))
+    .filter(Boolean)
+    .map(getTopicMessage);
 
   inquiryChips.forEach((chip) => {
     chip.addEventListener('click', () => {
       const topic = chip.getAttribute('data-topic');
       inquiryChips.forEach((c) => c.classList.toggle('active', c === chip));
       if (messageBox && topic) {
-        const prefix = `[${topic}] `;
-        const current = messageBox.value.replace(/^\[[^\]]+\]\s*/, '');
-        messageBox.value = current ? `${prefix}${current}` : `Hi Roshan, I'd like to discuss a ${topic.toLowerCase()} project.`;
+        const nextTemplate = getTopicMessage(topic);
+        const stripped = messageBox.value.replace(/^\[[^\]]+\]\s*/, '');
+        const trimmed = stripped.trim();
+        const matchedTemplate = knownTemplates.find((tpl) => trimmed.startsWith(tpl));
+
+        if (!trimmed || trimmed === matchedTemplate) {
+          messageBox.value = nextTemplate;
+        } else if (matchedTemplate) {
+          const remainder = trimmed.slice(matchedTemplate.length);
+          messageBox.value = `${nextTemplate}${remainder}`;
+        } else {
+          messageBox.value = `[${topic}] ${stripped.trimStart()}`;
+        }
         messageBox.focus();
       }
     });
@@ -489,6 +516,7 @@ document.addEventListener('DOMContentLoaded', () => {
     attachCursorLabel('#cmd-trigger', '⌘K');
     attachCursorLabel('.send-btn', 'SEND');
     attachCursorLabel('.tech-slider-container', 'PAUSE');
+    attachCursorLabel('.footer-promo-card', 'WATCH ↗');
   }, 150);
 
   /* ------------------------------------------------------------------------
