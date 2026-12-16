@@ -28,10 +28,13 @@
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P84H393W"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
-    <!-- scroll indicator -->
-    <div class="scroll-bar"></div>
-    <div class="content"></div>
-    <!--  -->
+    <!-- Creative Scroll Progress Track -->
+    <div class="scroll-track" id="scroll-track">
+      <div class="scroll-bar" id="scroll-bar">
+        <span class="scroll-bar-head"></span>
+      </div>
+      <div class="scroll-waypoints" id="scroll-waypoints"></div>
+    </div>
     <!-- navbar -->
     <nav id="navbar" class="navbar custom-navbar">
       <a class="navbar-brand brand-logo-custom" href="#">
@@ -55,9 +58,16 @@
             <a class="desktop-nav-link" href="#projectspage">Projects</a>
           </li>
           <li class="desktop-nav-item">
+            <a class="desktop-nav-link" href="#androidapps">Apps</a>
+          </li>
+          <li class="desktop-nav-item">
             <a class="desktop-nav-link" href="#contactspage">Contact</a>
           </li>
         </ul>
+        <button type="button" id="cmd-trigger" class="cmd-trigger-btn" aria-label="Open command palette" title="Quick actions (⌘K)">
+          <span class="cmd-trigger-label">Quick Jump</span>
+          <kbd class="cmd-kbd">⌘K</kbd>
+        </button>
       </div>
 
       <!-- Mobile Hamburger Button -->
@@ -82,6 +92,9 @@
             <a class="mobile-nav-link" href="#projectspage">Projects</a>
           </li>
           <li class="mobile-nav-item">
+            <a class="mobile-nav-link" href="#androidapps">Apps</a>
+          </li>
+          <li class="mobile-nav-item">
             <a class="mobile-nav-link" href="#contactspage">Contact</a>
           </li>
         </ul>
@@ -92,32 +105,37 @@
 
       <div class="new-hero-container w-100">
         <!-- Background Decorative Elements -->
-        <div class="hero-blob blob-1" data-paroller-factor="0.15" data-paroller-type="foreground" data-paroller-direction="vertical"></div>
-        <div class="hero-blob blob-2" data-paroller-factor="-0.1" data-paroller-type="foreground" data-paroller-direction="vertical"></div>
-        <div class="hero-blob blob-3" data-paroller-factor="0.08" data-paroller-type="foreground" data-paroller-direction="vertical"></div>
+        <div class="hero-blob blob-1" data-paroller-factor="0.15"></div>
+        <div class="hero-blob blob-2" data-paroller-factor="-0.1"></div>
+        <div class="hero-blob blob-3" data-paroller-factor="0.08"></div>
 
-        <div class="hero-greeting" data-paroller-factor="-0.03" data-paroller-type="foreground" data-paroller-direction="vertical">
+        <div class="hero-greeting" data-paroller-factor="-0.03">
           👋, my name is Roshan and I am a Developer
         </div>
         <div class="hero-text-wrapper mouse-parallax" data-parallax-depth="15">
-          <h1 class="hero-solid-text" data-paroller-factor="0.1" data-paroller-type="foreground" data-paroller-direction="vertical">Webdesigner</h1>
-          <h1 class="hero-outline-text" data-paroller-factor="-0.05" data-paroller-type="foreground" data-paroller-direction="vertical">& AI creator</h1>
+          <h1 class="hero-solid-text" data-paroller-factor="0.1">Webdesigner</h1>
+          <h1 class="hero-outline-text" data-paroller-factor="-0.05">& AI creator</h1>
         </div>
         
         <div class="hero-image-wrapper mouse-parallax" data-parallax-depth="30">
-          <img src="./src/Hero.png" alt="Roshan" class="hero-portrait" data-paroller-factor="-0.12" data-paroller-type="foreground" data-paroller-direction="vertical">
+          <img src="./src/Hero.png" alt="Roshan" class="hero-portrait" data-paroller-factor="-0.12">
         </div>
         
         <div class="hero-footer">
-          <div class="hero-location" data-paroller-factor="0.04" data-paroller-type="foreground" data-paroller-direction="vertical">
+          <div class="hero-location" data-paroller-factor="0.04">
             based in Kochi, Kerala.
           </div>
-          <div class="hero-buttons d-none">
-            <a href="#contactspage" class="btn-hero-solid">You need a website</a>
-            <a href="#contactspage" class="btn-hero-outline">You need an AI creator</a>
-          </div>
-          <div class="hero-clients">
-            <!-- Space for logo placements if needed later -->
+          <a href="#aboutpage" class="hero-scroll-cue" aria-label="Scroll to About section">
+            <span class="scroll-cue-text">Scroll</span>
+            <span class="scroll-cue-line"></span>
+          </a>
+          <div class="hero-clients hero-status-wrap">
+            <div class="availability-pill" title="Open for freelance & AI product collaborations">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text">Available for work</span>
+              <span class="status-divider" aria-hidden="true">·</span>
+              <span id="kochi-time" class="status-time">IST</span>
+            </div>
           </div>
         </div>
       </div>
@@ -146,38 +164,38 @@
                 <div class="perdp">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 100.6 107.6"
+                    viewBox="-14 -14 128 128"
                     id="star-svg"
+                    aria-hidden="true"
                   >
                     <path
                       fill="none"
                       stroke="#e8cb00"
-                      stroke-width="1"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
                       id="star-path"
-                      d="M 0, 52 a 50,50 0 1,1 100,0 a 50,50 0 1,1 -100,0"
-                      style="stroke-dasharray: 80; stroke-dashoffset: -528.48"
+                      d="M 0, 50 a 50,50 0 1,1 100,0 a 50,50 0 1,1 -100,0"
                     ></path>
                   </svg>
                 </div>
               </div>
-              <div class="col-lg-4 my-ato" style="margin: 30px auto 0 auto">
-                <!-- <div class="topdetail">BIO</div> -->
-                <div class="detailshold">
-                  <div class="detailsonme">
-                    <span class="boldd">Name:&nbsp;</span>
-                    <p>Mohammed Roshan M</p>
+              <div class="col-lg-4" style="margin: 30px auto 0 auto">
+                <div class="bio-bento-grid">
+                  <div class="bio-bento-card">
+                    <span class="bio-bento-label">Name</span>
+                    <p class="bio-bento-value">Mohammed Roshan M</p>
                   </div>
-                  <div class="detailsonme">
-                    <span class="boldd">Age:&nbsp;</span>
-                    <p class="my-age">26</p>
+                  <div class="bio-bento-card">
+                    <span class="bio-bento-label">Age</span>
+                    <p class="bio-bento-value my-age">26</p>
                   </div>
-                  <div class="detailsonme">
-                    <span class="boldd">Qualification:&nbsp;</span>
-                    <p>MCA</p>
+                  <div class="bio-bento-card">
+                    <span class="bio-bento-label">Qualification</span>
+                    <p class="bio-bento-value">MCA</p>
                   </div>
-                  <div class="detailsonme">
-                    <span class="boldd">Location:&nbsp;</span>
-                    <p>Kochi, Kerala</p>
+                  <div class="bio-bento-card">
+                    <span class="bio-bento-label">Location</span>
+                    <p class="bio-bento-value">Kochi, Kerala</p>
                   </div>
                 </div>
               </div>
@@ -185,6 +203,34 @@
           </div>
 
           <div class="cvdown">Download CV<a href="./src/Roshan_CV.pdf"></a></div>
+
+          <!-- Interactive Design & AI Workflow Process -->
+          <div class="process-section">
+            <div class="topdetail">how i craft products</div>
+            <div class="process-steps" role="tablist" aria-label="Design and development process">
+              <button type="button" class="process-step active" role="tab" aria-selected="true" data-step="0">
+                <span class="process-num">01</span>
+                <span class="process-name">Discover</span>
+              </button>
+              <button type="button" class="process-step" role="tab" aria-selected="false" data-step="1">
+                <span class="process-num">02</span>
+                <span class="process-name">Prototype</span>
+              </button>
+              <button type="button" class="process-step" role="tab" aria-selected="false" data-step="2">
+                <span class="process-num">03</span>
+                <span class="process-name">AI-Build</span>
+              </button>
+              <button type="button" class="process-step" role="tab" aria-selected="false" data-step="3">
+                <span class="process-num">04</span>
+                <span class="process-name">Polish</span>
+              </button>
+            </div>
+            <div class="process-panel" id="process-panel" role="tabpanel">
+              <p class="process-panel-text" id="process-panel-text">
+                Clarifying user goals, brand voice, and core flows before opening a design canvas—ensuring every screen solves a real problem.
+              </p>
+            </div>
+          </div>
           <div class="topdetail">Technologies I work on</div>
           <div class="tech-slider-container">
             <div class="tech-slider">
@@ -202,7 +248,6 @@
               </div>
               <div class="iconn">
                 <svg xmlns="http://www.w3.org/2000/svg" height="2500" viewBox="0 -.11376601 49.74245785 51.31690859" width="2418"><path d="m49.626 11.564a.809.809 0 0 1 .028.209v10.972a.8.8 0 0 1 -.402.694l-9.209 5.302v10.509c0 .286-.152.55-.4.694l-19.223 11.066c-.044.025-.092.041-.14.058-.018.006-.035.017-.054.022a.805.805 0 0 1 -.41 0c-.022-.006-.042-.018-.063-.026-.044-.016-.09-.03-.132-.054l-19.219-11.066a.801.801 0 0 1 -.402-.694v-32.916c0-.072.01-.142.028-.21.006-.023.02-.044.028-.067.015-.042.029-.085.051-.124.015-.026.037-.047.055-.071.023-.032.044-.065.071-.093.023-.023.053-.04.079-.06.029-.024.055-.05.088-.069h.001l9.61-5.533a.802.802 0 0 1 .8 0l9.61 5.533h.002c.032.02.059.045.088.068.026.02.055.038.078.06.028.029.048.062.072.094.017.024.04.045.054.071.023.04.036.082.052.124.008.023.022.044.028.068a.809.809 0 0 1 .028.209v20.559l8.008-4.611v-10.51c0-.07.01-.141.028-.208.007-.024.02-.045.028-.068.016-.042.03-.085.052-.124.015-.026.037-.047.054-.071.024-.032.044-.065.072-.093.023-.023.052-.04.078-.06.03-.024.056-.05.088-.069h.001l9.611-5.533a.801.801 0 0 1 .8 0l9.61 5.533c.034.02.06.045.09.068.025.02.054.038.077.06.028.029.048.062.072.094.018.024.04.045.054.071.023.039.036.082.052.124.009.023.022.044.028.068zm-1.574 10.718v-9.124l-3.363 1.936-4.646 2.675v9.124l8.01-4.611zm-9.61 16.505v-9.13l-4.57 2.61-13.05 7.448v9.216zm-36.84-31.068v31.068l17.618 10.143v-9.214l-9.204-5.209-.003-.002-.004-.002c-.031-.018-.057-.044-.086-.066-.025-.02-.054-.036-.076-.058l-.002-.003c-.026-.025-.044-.056-.066-.084-.02-.027-.044-.05-.06-.078l-.001-.003c-.018-.03-.029-.066-.042-.1-.013-.03-.03-.058-.038-.09v-.001c-.01-.038-.012-.078-.016-.117-.004-.03-.012-.06-.012-.09v-21.483l-4.645-2.676-3.363-1.934zm8.81-5.994-8.007 4.609 8.005 4.609 8.006-4.61-8.006-4.608zm4.164 28.764 4.645-2.674v-20.096l-3.363 1.936-4.646 2.675v20.096zm24.667-23.325-8.006 4.609 8.006 4.609 8.005-4.61zm-.801 10.605-4.646-2.675-3.363-1.936v9.124l4.645 2.674 3.364 1.937zm-18.422 20.561 11.743-6.704 5.87-3.35-8-4.606-9.211 5.303-8.395 4.833z" fill="#ff2d20"/></svg>
-                  <!-- <img src="./src/laravel-icon.png" alt=""> -->
                   <div class="langtitle">PHP</div>
               </div>
               <div class="iconn">
@@ -272,7 +317,6 @@
               </div>
               <div class="iconn">
                 <svg xmlns="http://www.w3.org/2000/svg" height="2500" viewBox="0 -.11376601 49.74245785 51.31690859" width="2418"><path d="m49.626 11.564a.809.809 0 0 1 .028.209v10.972a.8.8 0 0 1 -.402.694l-9.209 5.302v10.509c0 .286-.152.55-.4.694l-19.223 11.066c-.044.025-.092.041-.14.058-.018.006-.035.017-.054.022a.805.805 0 0 1 -.41 0c-.022-.006-.042-.018-.063-.026-.044-.016-.09-.03-.132-.054l-19.219-11.066a.801.801 0 0 1 -.402-.694v-32.916c0-.072.01-.142.028-.21.006-.023.02-.044.028-.067.015-.042.029-.085.051-.124.015-.026.037-.047.055-.071.023-.032.044-.065.071-.093.023-.023.053-.04.079-.06.029-.024.055-.05.088-.069h.001l9.61-5.533a.802.802 0 0 1 .8 0l9.61 5.533h.002c.032.02.059.045.088.068.026.02.055.038.078.06.028.029.048.062.072.094.017.024.04.045.054.071.023.04.036.082.052.124.008.023.022.044.028.068a.809.809 0 0 1 .028.209v20.559l8.008-4.611v-10.51c0-.07.01-.141.028-.208.007-.024.02-.045.028-.068.016-.042.03-.085.052-.124.015-.026.037-.047.054-.071.024-.032.044-.065.072-.093.023-.023.052-.04.078-.06.03-.024.056-.05.088-.069h.001l9.611-5.533a.801.801 0 0 1 .8 0l9.61 5.533c.034.02.06.045.09.068.025.02.054.038.077.06.028.029.048.062.072.094.018.024.04.045.054.071.023.039.036.082.052.124.009.023.022.044.028.068zm-1.574 10.718v-9.124l-3.363 1.936-4.646 2.675v9.124l8.01-4.611zm-9.61 16.505v-9.13l-4.57 2.61-13.05 7.448v9.216zm-36.84-31.068v31.068l17.618 10.143v-9.214l-9.204-5.209-.003-.002-.004-.002c-.031-.018-.057-.044-.086-.066-.025-.02-.054-.036-.076-.058l-.002-.003c-.026-.025-.044-.056-.066-.084-.02-.027-.044-.05-.06-.078l-.001-.003c-.018-.03-.029-.066-.042-.1-.013-.03-.03-.058-.038-.09v-.001c-.01-.038-.012-.078-.016-.117-.004-.03-.012-.06-.012-.09v-21.483l-4.645-2.676-3.363-1.934zm8.81-5.994-8.007 4.609 8.005 4.609 8.006-4.61-8.006-4.608zm4.164 28.764 4.645-2.674v-20.096l-3.363 1.936-4.646 2.675v20.096zm24.667-23.325-8.006 4.609 8.006 4.609 8.005-4.61zm-.801 10.605-4.646-2.675-3.363-1.936v9.124l4.645 2.674 3.364 1.937zm-18.422 20.561 11.743-6.704 5.87-3.35-8-4.606-9.211 5.303-8.395 4.833z" fill="#ff2d20"/></svg>
-                  <!-- <img src="./src/laravel-icon.png" alt=""> -->
                   <div class="langtitle">PHP</div>
               </div>
               <div class="iconn">
@@ -338,11 +382,18 @@
         <div class="sechead">my works</div>
         <p class="someofem">(some of em)</p>
 
-        <div class="container">
-          <div class="row">
+        <div class="project-filters" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-pill active" data-filter="all">All Works</button>
+          <button type="button" class="filter-pill" data-filter="web">Web Design</button>
+          <button type="button" class="filter-pill" data-filter="commerce">E-Commerce</button>
+          <button type="button" class="filter-pill" data-filter="brand">Brand &amp; Studio</button>
+        </div>
 
-            <div class="col-sm-6">
-              <figure class="snip1321">
+        <div class="container">
+          <div class="row" id="projects-grid">
+
+            <div class="col-lg-4 col-sm-6 project-card-col" data-category="web">
+              <figure class="snip1321" data-role="UI/UX &amp; Frontend" data-year="2024" data-stack="HTML,CSS,JS,Bootstrap" data-summary="Architectural product showcase for Ashlar System Windows in Calicut, balancing clean product photography with effortless dealer inquiry flows.">
                 <div
                   class="imghold"
                   style="background-image: url(./src//ashlar.png)"
@@ -354,8 +405,8 @@
                 <a href="https://ashlarwindows.com/" target="_blank"></a>
               </figure>
             </div>
-            <div class="col-sm-6">
-              <figure class="snip1321">
+            <div class="col-lg-4 col-sm-6 project-card-col" data-category="web">
+              <figure class="snip1321" data-role="Web Design &amp; Build" data-year="2024" data-stack="HTML,CSS,Bootstrap,JS,Branding" data-summary="Dealership showcase and service discovery platform for NJ Motors in Edavanna with mobile-first navigation.">
                 <div
                   class="imghold"
                   style="background-image: url(./src//njmotors.png)"
@@ -367,8 +418,8 @@
                 <a href="https://njmotors.in" target="_blank"></a>
               </figure>
             </div>
-            <div class="col-sm-6">
-              <figure class="snip1321">
+            <div class="col-lg-4 col-sm-6 project-card-col" data-category="brand">
+              <figure class="snip1321" data-role="Creative Direction &amp; UI" data-year="2024" data-stack="Figma,HTML,CSS,JS" data-summary="Editorial portfolio and studio presence for Ardot Studio, highlighting architectural and interior projects with minimal visual noise.">
                 <div
                   class="imghold"
                   style="background-image: url(./src//ardot.png)"
@@ -380,8 +431,8 @@
                 <a href="https://ardot.in/" target="_blank"></a>
               </figure>
             </div>
-            <div class="col-sm-6">
-              <figure class="snip1321">
+            <div class="col-lg-4 col-sm-6 project-card-col" data-category="web">
+              <figure class="snip1321" data-role="UI/UX &amp; Frontend" data-year="2024" data-stack="React,Tailwind,UI/UX" data-summary="Travel and curated experience platform for Revotrips UAE, designed around fast destination discovery and booking clarity.">
                 <div
                   class="imghold"
                   style="background-image: url(./src//revotrips.png)"
@@ -395,8 +446,8 @@
             </div>
 
             
-            <div class="col-sm-6">
-              <figure class="snip1321">
+            <div class="col-lg-4 col-sm-6 project-card-col" data-category="commerce">
+              <figure class="snip1321" data-role="Brand &amp; Storefront" data-year="2023" data-stack="HTML,CSS,Branding" data-summary="Direct-to-consumer storefront for Spice Bin, pairing rich spice storytelling with a streamlined product browsing flow.">
                 <div
                   class="imghold"
                   style="background-image: url(./src//spice-bin.png)"
@@ -408,8 +459,8 @@
                 <a href="https://www.spiceindiaofficial.com" target="_blank"></a>
               </figure>
             </div>
-            <div class="col-sm-6">
-              <figure class="snip1321">
+            <div class="col-lg-4 col-sm-6 project-card-col" data-category="brand">
+              <figure class="snip1321" data-role="Web Design &amp; Motion" data-year="2023" data-stack="HTML,CSS,JS,GSAP" data-summary="Visual portfolio for Cairosketches Studios in the UAE, crafted to let architectural renders and sketches take center stage.">
                 <div
                   class="imghold"
                   style="background-image: url(./src//cairosketches.png)"
@@ -421,8 +472,8 @@
                 <a href="https://www.cairosketches.com" target="_blank"></a>
               </figure>
             </div>
-            <div class="col-sm-6">
-              <figure class="snip1321">
+            <div class="col-lg-4 col-sm-6 project-card-col" data-category="brand">
+              <figure class="snip1321" data-role="Brand Web Experience" data-year="2024" data-stack="HTML,CSS,Bootstrap,Branding" data-summary="High-energy brand site and menu experience for DB Fried, built with bold typography and appetite-first visual hierarchy.">
                 <div
                   class="imghold"
                   style="background-image: url(./src/db-fried.png)"
@@ -434,8 +485,8 @@
                 <a href="https://dbfried.com" target="_blank"></a>
               </figure>
             </div>
-            <div class="col-sm-6">
-              <figure class="snip1321">
+            <div class="col-lg-4 col-sm-6 project-card-col" data-category="web">
+              <figure class="snip1321" data-role="Corporate UI &amp; Build" data-year="2023" data-stack="HTML,CSS,JS" data-summary="Corporate engineering portal for Reighnier Engineering in Kochi, structured for clear service capabilities and B2B credibility.">
                 <div
                   class="imghold"
                   style="background-image: url(./src/reighnier.jpg)"
@@ -447,8 +498,8 @@
                 <a href="https://www.reighnier.com/" target="_blank"></a>
               </figure>
             </div>
-            <div class="col-sm-6">
-              <figure class="snip1321">
+            <div class="col-lg-4 col-sm-6 project-card-col" data-category="commerce">
+              <figure class="snip1321" data-role="B2B Web Design" data-year="2024" data-stack="HTML,CSS,JS,Branding" data-summary="Global export catalog and inquiry hub for DB Export Global, focused on clear product categorization and international reach.">
                 <div
                   class="imghold"
                   style="background-image: url(./src/db-export.png)"
@@ -460,8 +511,8 @@
                 <a href="https://dbexportglobal.com/" target="_blank"></a>
               </figure>
             </div>
-            <div class="col-sm-6">
-              <figure class="snip1321">
+            <div class="col-lg-4 col-sm-6 project-card-col" data-category="commerce">
+              <figure class="snip1321" data-role="E-Commerce UI/UX" data-year="2025" data-stack="Figma,CSS,HTML" data-summary="Ayurvedic wellness storefront for Elat Naturals in Kochi, combining calm editorial spacing with frictionless checkout.">
                 <div
                   class="imghold"
                   style="background-image: url(./src/elat-naturals.png)"
@@ -471,6 +522,32 @@
                   <h2>Ayurvedic products brand - Kochi</h2>
                 </figcaption>
                 <a href="https://elatnaturals.com/" target="_blank"></a>
+              </figure>
+            </div>
+            <div class="col-lg-4 col-sm-6 project-card-col" data-category="brand">
+              <figure class="snip1321" data-role="Brand Web Experience" data-year="2026" data-stack="Figma,CSS,HTML,PHP" data-summary="Cinematic portfolio and showreel experience for The Akhie Productions in Kochi, showcasing film production work with bold visual storytelling.">
+                <div
+                  class="imghold"
+                  style="background-image: url(./src/theakhieproductions.png)"
+                ></div>
+                <figcaption>
+                  <h4>theakhieproductions.com</h4>
+                  <h2>Production company - Kochi</h2>
+                </figcaption>
+                <a href="http://theakhieproductions.com/" target="_blank"></a>
+              </figure>
+            </div>
+            <div class="col-lg-4 col-sm-6 project-card-col" data-category="brand">
+              <figure class="snip1321" data-role="Brand Web Experience" data-year="2026" data-stack="Figma,CSS,HTML,Branding" data-summary="Refined brand showcase for Majzy Glass Elements in Kavannor, highlighting architectural glass craftsmanship with clean, minimal presentation.">
+                <div
+                  class="imghold"
+                  style="background-image: url(./src/majzy.png)"
+                ></div>
+                <figcaption>
+                  <h4>Majzy</h4>
+                  <h2>Glass Elements - Kavannor</h2>
+                </figcaption>
+                <a href="http://mhdroshan.github.io/majzy" target="_blank"></a>
               </figure>
             </div>
         </div>
@@ -485,26 +562,245 @@
         function toggleProjects() {
           var projectsDiv = document.getElementById("GITHUBPROJECTS");
           var button = document.getElementById("view-more-button");
-          if (projectsDiv.style.display === "none") {
+          var isHidden = projectsDiv.style.display === "none" || projectsDiv.style.display === "";
+          if (isHidden) {
             projectsDiv.style.display = "flex";
-            button.innerHtml = 'View Less <span><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#c2c2c2"><path d="M480-344 240-584l56-56 184 184 184-184 56 56-240 240Z"/></svg></span>';
+            requestAnimationFrame(function () {
+              projectsDiv.classList.add("is-open");
+            });
+            button.innerHTML = 'View Less <span><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#c2c2c2"><path d="M480-344 240-584l56-56 184 184 184-184 56 56-240 240Z"/></svg></span>';
             button.classList.add("view-less");
           } else {
+            projectsDiv.classList.remove("is-open");
             projectsDiv.style.display = "none";
-            button.innerHtml = 'View More <span><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#c2c2c2"><path d="M480-344 240-584l56-56 184 184 184-184 56 56-240 240Z"/></svg></span>';
+            button.innerHTML = 'View More <span><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#c2c2c2"><path d="M480-344 240-584l56-56 184 184 184-184 56 56-240 240Z"/></svg></span>';
             button.classList.remove("view-less");
           }
         }
       </script>
       <!-- MY OTHER GITHUB PROJECTS -->
 
+      <!-- android apps section -->
+      <section id="androidapps" class="android-apps-section" aria-labelledby="android-apps-heading">
+        <div class="container">
+          <div id="android-apps-heading" class="sechead">android apps</div>
+          <p class="someofem android-subtitle">(crafted for mobile · direct apk builds)</p>
+
+          <div class="apps-stage">
+            <!-- Left: Interactive App Selector Deck -->
+            <div class="apps-deck" role="tablist" aria-label="Select an Android app to preview">
+              <div class="app-deck-item is-active" style="--app-accent: #38bdf8;">
+                <button
+                  type="button"
+                  class="app-deck-card is-active"
+                  role="tab"
+                  aria-selected="true"
+                  aria-controls="app-inspector-panel"
+                  data-app="ground-truth"
+                >
+                  <div class="app-card-top">
+                    <div class="app-logo-frame">
+                      <img src="./src/App-logos/ground-truth.png" alt="GroundTruth app logo" loading="lazy" />
+                    </div>
+                    <div class="app-card-badges">
+                      <span class="app-category-pill">Eyewitness News</span>
+                      <span class="app-size-pill">45.1 MB</span>
+                    </div>
+                  </div>
+                  <div class="app-card-body">
+                    <h3 class="app-card-title">GroundTruth</h3>
+                    <p class="app-card-tagline">Location-verified eyewitness news on a live interactive map.</p>
+                  </div>
+                  <div class="app-card-footer">
+                    <span class="app-preview-hint">Preview →</span>
+                  </div>
+                </button>
+                <a
+                  href="./src/App-apk/ground-truth.apk"
+                  download="ground-truth.apk"
+                  class="app-quick-dl"
+                  aria-label="Download GroundTruth APK"
+                  data-app-name="GroundTruth"
+                >
+                  APK ↓
+                </a>
+              </div>
+
+              <div class="app-deck-item" style="--app-accent: #fb923c;">
+                <button
+                  type="button"
+                  class="app-deck-card"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="app-inspector-panel"
+                  data-app="check-in"
+                >
+                  <div class="app-card-top">
+                    <div class="app-logo-frame">
+                      <img src="./src/App-logos/check-in.png" alt="Checkin-in app logo" loading="lazy" />
+                    </div>
+                    <div class="app-card-badges">
+                      <span class="app-category-pill">Focus &amp; Alarms</span>
+                      <span class="app-size-pill">54.1 MB</span>
+                    </div>
+                  </div>
+                  <div class="app-card-body">
+                    <h3 class="app-card-title">Checkin-in</h3>
+                    <p class="app-card-tagline">Notes turned into recurring alarms that lock until checked off.</p>
+                  </div>
+                  <div class="app-card-footer">
+                    <span class="app-preview-hint">Preview →</span>
+                  </div>
+                </button>
+                <a
+                  href="./src/App-apk/check-in.apk"
+                  download="check-in.apk"
+                  class="app-quick-dl"
+                  aria-label="Download Checkin-in APK"
+                  data-app-name="Checkin-in"
+                >
+                  APK ↓
+                </a>
+              </div>
+
+              <div class="app-deck-item" style="--app-accent: #e8cb00;">
+                <button
+                  type="button"
+                  class="app-deck-card"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="app-inspector-panel"
+                  data-app="ardot-studio"
+                >
+                  <div class="app-card-top">
+                    <div class="app-logo-frame">
+                      <img src="./src/App-logos/ardot-logo.png" alt="Ardot Studio app logo" loading="lazy" />
+                    </div>
+                    <div class="app-card-badges">
+                      <span class="app-category-pill">Custom Commerce</span>
+                      <span class="app-size-pill">53.6 MB</span>
+                    </div>
+                  </div>
+                  <div class="app-card-body">
+                    <h3 class="app-card-title">Ardot Studio</h3>
+                    <p class="app-card-tagline">Custom furniture ordering &amp; live order tracking for Ardot Interiors.</p>
+                  </div>
+                  <div class="app-card-footer">
+                    <span class="app-preview-hint">Preview →</span>
+                  </div>
+                </button>
+                <a
+                  href="./src/App-apk/ardot-studio.apk"
+                  download="ardot-studio.apk"
+                  class="app-quick-dl"
+                  aria-label="Download Ardot Studio APK"
+                  data-app-name="Ardot Studio"
+                >
+                  APK ↓
+                </a>
+              </div>
+
+              <div class="app-deck-item" style="--app-accent: #4ade80;">
+                <button
+                  type="button"
+                  class="app-deck-card"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="app-inspector-panel"
+                  data-app="gym-timer"
+                >
+                  <div class="app-card-top">
+                    <div class="app-logo-frame">
+                      <img src="./src/App-logos/gym-timer.png" alt="Gym Timer app logo" loading="lazy" />
+                    </div>
+                    <div class="app-card-badges">
+                      <span class="app-category-pill">Workout Overlay</span>
+                      <span class="app-size-pill">45.1 MB</span>
+                    </div>
+                  </div>
+                  <div class="app-card-body">
+                    <h3 class="app-card-title">Gym Timer</h3>
+                    <p class="app-card-tagline">Floating rest timer overlay with presets and haptic set alerts.</p>
+                  </div>
+                  <div class="app-card-footer">
+                    <span class="app-preview-hint">Preview →</span>
+                  </div>
+                </button>
+                <a
+                  href="./src/App-apk/gym-timer.apk"
+                  download="gym-timer.apk"
+                  class="app-quick-dl"
+                  aria-label="Download Gym Timer APK"
+                  data-app-name="Gym Timer"
+                >
+                  APK ↓
+                </a>
+              </div>
+            </div>
+
+            <!-- Right: Live Interactive Device Stage & App Inspector -->
+            <div id="app-inspector-panel" class="app-inspector" role="tabpanel" style="--app-accent: #38bdf8;">
+              <div class="phone-mockup-col">
+                <div class="android-device" aria-hidden="true">
+                  <div class="device-speaker"></div>
+                  <div class="device-camera"></div>
+                  <div class="device-screen">
+                    <div id="device-screen-content" class="device-screen-content">
+                      <img
+                        id="device-screenshot-img"
+                        class="device-screenshot-img"
+                        src="./src/App-logos/ground-truth-screenshot.png"
+                        alt="GroundTruth app screenshot"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="app-details-col">
+                <div class="app-details-header">
+                  <div class="app-details-logo">
+                    <img id="inspector-logo" src="./src/App-logos/ground-truth.png" alt="GroundTruth logo" />
+                  </div>
+                  <div>
+                    <span id="inspector-category" class="app-details-category">Eyewitness News</span>
+                    <h3 id="inspector-title" class="app-details-title">GroundTruth</h3>
+                  </div>
+                </div>
+
+                <p id="inspector-desc" class="app-details-desc">
+                  GroundTruth is a location-verified eyewitness news app. Anyone can read live updates and explore events on a map, while only people physically at an event's location (verified by GPS and anti-VPN checks) can post photos, videos, voice notes, or updates.
+                </p>
+
+                <div id="inspector-features" class="app-details-features">
+                  <span class="app-feature-chip">GPS + Anti-VPN</span>
+                  <span class="app-feature-chip">Live Event Map</span>
+                  <span class="app-feature-chip">Photo, Video &amp; Voice</span>
+                </div>
+
+                <div class="app-details-actions">
+                  <a
+                    id="inspector-download"
+                    href="./src/App-apk/ground-truth.apk"
+                    download="ground-truth.apk"
+                    class="apk-download-btn"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    <span>Download APK</span>
+                    <span id="inspector-size" class="apk-size-tag">45.1 MB</span>
+                  </a>
+                  <span class="apk-compat-note">Android 8.0+ · Direct APK</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
 
       <!-- contact page -->
 
       <div class="contactme">
-        <!-- <div class="waveinn">
-        Hi!
-      </div> -->
         <div id="contactspage" class="sechead">get me</div>
         <div class="container">
           <div class="row" style="text-align: center">
@@ -655,21 +951,78 @@
 
           <div class="contform">
             <div class="topdetail">send me a mail</div>
-            <form action="">
+            <div class="inquiry-chips" role="group" aria-label="Quick project topics">
+              <button type="button" class="inquiry-chip" data-topic="Website Redesign">Website Redesign</button>
+              <button type="button" class="inquiry-chip" data-topic="AI Web App">AI Web App</button>
+              <button type="button" class="inquiry-chip" data-topic="UI/UX Audit">UI/UX Audit</button>
+              <button type="button" class="inquiry-chip" data-topic="Freelance Collab">Freelance Collab</button>
+            </div>
+            <form action="" onsubmit="event.preventDefault(); sendMail();">
               <textarea
                 name=""
                 required
                 id="messagebox"
                 class="inputs"
                 rows="3"
-                placeholder="type here"
+                placeholder="Tell me about your project..."
               ></textarea>
-              <div onclick="sendMail()" class="cvdown">Send</div>
+              <button type="submit" class="cvdown send-btn">Send</button>
             </form>
           </div>
         </div>
       </div>
+
+      <!-- Minimal Footer -->
+      <footer class="site-footer">
+        <div class="container site-footer-inner">
+          <span class="footer-brand">ro_otion <span class="footer-muted">· Designed &amp; Vibe-Coded by Roshan</span></span>
+          <span class="footer-shortcut">Press <kbd class="cmd-kbd">⌘K</kbd> for quick jump</span>
+          <a href="#" class="back-to-top" aria-label="Back to top">Back to top ↑</a>
+        </div>
+      </footer>
     </div>
+
+    <!-- Command Palette (<dialog>) -->
+    <dialog id="command-palette" class="cmd-palette" aria-label="Command palette">
+      <div class="cmd-palette-inner">
+        <div class="cmd-search-row">
+          <svg class="cmd-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="cmd-search-input" class="cmd-search-input" placeholder="Type a command or section..." autocomplete="off" />
+          <kbd class="cmd-kbd">ESC</kbd>
+        </div>
+        <ul id="cmd-list" class="cmd-list" role="listbox"></ul>
+      </div>
+    </dialog>
+
+    <!-- Project Quick-View Modal -->
+    <dialog id="project-modal" class="project-modal" aria-labelledby="modal-project-title">
+      <div class="project-modal-inner">
+        <button type="button" class="project-modal-close" aria-label="Close project preview">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+        <div class="project-modal-media">
+          <img id="modal-project-img" src="" alt="" />
+        </div>
+        <div class="project-modal-body">
+          <div class="project-modal-meta-row">
+            <span id="modal-project-domain" class="project-modal-domain"></span>
+            <span id="modal-project-role" class="project-modal-role"></span>
+          </div>
+          <h3 id="modal-project-title" class="project-modal-title"></h3>
+          <p id="modal-project-desc" class="project-modal-desc"></p>
+          <div id="modal-project-stack" class="project-modal-stack"></div>
+          <div class="project-modal-actions">
+            <a id="modal-project-link" href="#" target="_blank" rel="noopener noreferrer" class="project-modal-cta">
+              Visit Live Site
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
     <!-- javascript -->
 
@@ -677,56 +1030,6 @@
       src="https://code.jquery.com/jquery-3.2.1.min.js"
       crossorigin="anonymous"
     ></script>
-    <script src="./bootstrap/js/bootstrap.min.js"></script>
-    <!-- <script src="./js/jquery.min.js"></script> -->
-    <script src="./js/jquery.paroller.js"></script>
-    <!--  data-paroller-factor="0.5" data-paroller-type="foreground"  -->
-
-    <script>
-      var path = document.querySelector("#star-path");
-      var pathLength = path.getTotalLength();
-      var aded = pathLength * 2;
-      // Make very long dashes (the length of the path itself)
-      path.style.strokeDasharray = pathLength + " " + pathLength;
-      path.style.strokeDashoffset = pathLength;
-      path.getBoundingClientRect();
-      window.addEventListener("scroll", function (e) {
-        var scrollPercentage =
-          (document.documentElement.scrollTop + document.body.scrollTop) /
-          (document.documentElement.scrollHeight -
-            document.documentElement.clientHeight);
-        // Length to offset the dashes
-        var drawLength = pathLength * scrollPercentage * 8;
-
-        // Draw in reverse
-        path.style.strokeDashoffset = pathLength - drawLength;
-
-        // When complete, remove the dash array, otherwise shape isn't quite sharp
-        // Accounts for fuzzy math
-        if (scrollPercentage >= 0.99) {
-          path.style.strokeDasharray = "none";
-        } else {
-          path.style.strokeDasharray = 80;
-        }
-      });
-    </script>
-
-    <script>
-      var root = document.getElementById("portrait");
-
-      var mouse_monitor = function (e) {
-        let x = e.clientX / innerWidth;
-        let y = e.clientY / innerHeight;
-
-        let move_x = x > 0.5 ? "-13px" : "13px";
-        let move_y = y > 0.5 ? "-13px" : "13px";
-
-        root.style.setProperty("--translate-x", move_x);
-        root.style.setProperty("--translate-y", move_y);
-      };
-
-      root.addEventListener("mousemove", mouse_monitor);
-    </script>
 
     <script>
       $(document).ready(function () {
@@ -760,33 +1063,24 @@
     </script>
 
     <script>
-      $(document).ready(function () {
-        $(window).on("scroll", function () {
-          var docHeight = $(document).height(),
-            winHeight = $(window).height();
-
-          var viewport = docHeight - winHeight,
-            positionY = $(window).scrollTop();
-
-          var indicator = (positionY / viewport) * 100;
-
-          $(".scroll-bar").css("width", indicator + "%");
-        });
-      });
-    </script>
-    <script>
-      // function sendMail() {}
       function sendMail() {
-        var email = "mhdroshannbr@gmail.com?";
-        var yourMessage = document.getElementById("messagebox").value;
-        var mailto_link = "mailto:" + email + "&body=" + yourMessage;
+        var email = "mhdroshannbr@gmail.com";
+        var msgInput = document.getElementById("messagebox");
+        var yourMessage = msgInput ? msgInput.value.trim() : "";
 
-        if (yourMessage == "") {
-          alert("say something..");
-        } else {
-          win = window.location = mailto_link;
-          if (win && win.open && !win.closed) win.close();
+        if (!yourMessage) {
+          if (window.showToast) {
+            window.showToast("Please write a short message first.", "warning");
+          }
+          if (msgInput) msgInput.focus();
+          return;
         }
+
+        var mailto_link = "mailto:" + email + "?body=" + encodeURIComponent(yourMessage);
+        if (window.showToast) {
+          window.showToast("Opening your mail client…", "success");
+        }
+        window.location.href = mailto_link;
       }
     </script>
     <script>
@@ -854,18 +1148,10 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 </script>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        corePlugins: {
-          preflight: false,
-        }
-      }
-    </script>
     <style>
       /* Hide default cursor globally */
       @media (hover: hover) and (pointer: fine) {
-        * {
+        body:not(.native-cursor-modal) * {
           cursor: none !important;
         }
       }
@@ -887,16 +1173,58 @@ document.addEventListener('DOMContentLoaded', () => {
     </style>
     <script>
       document.addEventListener('DOMContentLoaded', () => {
-        // 1. Create the Cursor Element
+        // 1. Create Dual-Layer Cursor Elements (Precision Dot + Trailing Ring)
         const cursor = document.createElement('div');
-        cursor.className = 'fixed top-0 left-0 w-6 h-6 bg-white rounded-full pointer-events-none z-[9999] mix-blend-difference will-change-transform flex items-center justify-center hidden md:flex';
+        cursor.id = 'custom-cursor';
+        cursor.className = 'custom-cursor-dot';
         document.body.appendChild(cursor);
+
+        const cursorRing = document.createElement('div');
+        cursorRing.id = 'custom-cursor-ring';
+        cursorRing.className = 'custom-cursor-ring';
+        document.body.appendChild(cursorRing);
+
+        // Keep custom cursor above top-layer <dialog> modals using Popover API,
+        // falling back to native cursor if Popover API is unavailable.
+        const supportsPopover = typeof cursor.showPopover === 'function' && typeof cursorRing.showPopover === 'function';
+        const promoteCursorToTopLayer = () => {
+          if (!supportsPopover) return;
+          try {
+            if (cursorRing.matches(':popover-open')) cursorRing.hidePopover();
+            cursorRing.showPopover();
+            if (cursor.matches(':popover-open')) cursor.hidePopover();
+            cursor.showPopover();
+          } catch (_) {}
+        };
+
+        if (supportsPopover) {
+          cursorRing.setAttribute('popover', 'manual');
+          cursor.setAttribute('popover', 'manual');
+          promoteCursorToTopLayer();
+        }
+
+        const syncCursorWithOpenDialog = () => {
+          const openDialog = document.querySelector('dialog[open]');
+          if (supportsPopover) {
+            if (openDialog) promoteCursorToTopLayer();
+          } else {
+            document.body.classList.toggle('native-cursor-modal', Boolean(openDialog));
+          }
+        };
+
+        const dialogObserver = new MutationObserver(syncCursorWithOpenDialog);
+        document.querySelectorAll('dialog').forEach((dlg) => {
+          dialogObserver.observe(dlg, { attributes: true, attributeFilter: ['open'] });
+        });
 
         // 2. State Variables
         let mouseX = window.innerWidth / 2;
         let mouseY = window.innerHeight / 2;
         let cursorX = mouseX;
         let cursorY = mouseY;
+        let ringX = mouseX;
+        let ringY = mouseY;
+        let isCursorVisible = true;
         
         let targetScrollY = window.scrollY;
         let currentScrollY = window.scrollY;
@@ -914,10 +1242,6 @@ document.addEventListener('DOMContentLoaded', () => {
         window.addEventListener('load', cacheElements);
         setTimeout(cacheElements, 1000); // Re-cache after some time to catch dynamic elements
         
-        let targetScale = 1;
-        let currentScale = 1;
-        let targetOpacity = 1;
-        let currentOpacity = 1;
         let isMouseDown = false;
 
         // Helper to check if element is fixed
@@ -936,13 +1260,23 @@ document.addEventListener('DOMContentLoaded', () => {
         let rectCache = [];
         const updateCache = () => {
           // Re-query to catch any dynamically added elements (like GitHub projects)
-          const interactives = document.querySelectorAll('a, button, .nav-link, .btn-hero-solid, .btn-hero-outline, .imghold, .iconheld svg, .navbar-brand');
+          const interactives = document.querySelectorAll('a, button, .imghold, .iconheld svg, .navbar-brand');
           
           rectCache = Array.from(interactives).map(el => {
-            // Check if element belongs to a project card
-            const isProjectCard = el.closest('.snip1321') || el.closest('.project-holder') || el.classList.contains('imghold');
+            // Skip magnetic pull on project cards, modal controls, filter pills, and chips
+            const skipMagnetic =
+              el.closest('.snip1321') ||
+              el.closest('.project-holder') ||
+              el.closest('.project-modal') ||
+              el.closest('.cmd-palette') ||
+              el.classList.contains('imghold') ||
+              el.classList.contains('inquiry-chip') ||
+              el.classList.contains('filter-pill') ||
+              el.classList.contains('process-step') ||
+              el.classList.contains('cmd-trigger-btn') ||
+              el.classList.contains('hero-scroll-cue');
             
-            if (!isProjectCard) {
+            if (!skipMagnetic) {
               el.classList.add('magnetic');
             }
 
@@ -963,7 +1297,7 @@ document.addEventListener('DOMContentLoaded', () => {
               baseLeft: rect.left + (isFixed ? 0 : window.scrollX),
               baseTop: rect.top + (isFixed ? 0 : window.scrollY),
               isFixed,
-              isMagnetic: !isProjectCard
+              isMagnetic: !skipMagnetic
             };
           });
         };
@@ -972,15 +1306,38 @@ document.addEventListener('DOMContentLoaded', () => {
         window.addEventListener('load', updateCache);
         setTimeout(updateCache, 500); // Initial delay to ensure styles/fonts are loaded
 
-        // 5. Track Mouse Move
+        // 5. Track Mouse Move & Viewport Enter/Leave
         window.addEventListener('mousemove', (e) => {
           mouseX = e.clientX;
           mouseY = e.clientY;
+          if (!isCursorVisible) {
+            isCursorVisible = true;
+            cursor.classList.remove('is-hidden');
+            cursorRing.classList.remove('is-hidden');
+          }
+          const target = e.target;
+          const isTextInput = target && (target.tagName === 'TEXTAREA' || (target.tagName === 'INPUT' && target.type !== 'button' && target.type !== 'submit'));
+          cursor.classList.toggle('is-text', Boolean(isTextInput));
+          cursorRing.classList.toggle('is-text', Boolean(isTextInput));
+        });
+
+        document.addEventListener('mouseleave', () => {
+          isCursorVisible = false;
+          cursor.classList.add('is-hidden');
+          cursorRing.classList.add('is-hidden');
         });
 
         // 6. Track Clicks
-        window.addEventListener('mousedown', () => isMouseDown = true);
-        window.addEventListener('mouseup', () => isMouseDown = false);
+        window.addEventListener('mousedown', () => {
+          isMouseDown = true;
+          cursor.classList.add('is-clicking');
+          cursorRing.classList.add('is-clicking');
+        });
+        window.addEventListener('mouseup', () => {
+          isMouseDown = false;
+          cursor.classList.remove('is-clicking');
+          cursorRing.classList.remove('is-clicking');
+        });
 
         const lerp = (start, end, factor) => start + (end - start) * factor;
 
@@ -988,12 +1345,23 @@ document.addEventListener('DOMContentLoaded', () => {
         const render = () => {
           const isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || window.innerWidth <= 768;
 
-          cursorX = lerp(cursorX, mouseX, 0.15);
-          cursorY = lerp(cursorY, mouseY, 0.15);
+          cursorX = lerp(cursorX, mouseX, 0.48);
+          cursorY = lerp(cursorY, mouseY, 0.48);
+          ringX = lerp(ringX, mouseX, 0.16);
+          ringY = lerp(ringY, mouseY, 0.16);
           
           let isHoveringInteractive = false;
+          const openDialog = document.querySelector('dialog[open]');
           
           rectCache.forEach(item => {
+            if (openDialog && !openDialog.contains(item.el)) {
+              if (item.isMagnetic) {
+                item.el.classList.remove('pulling');
+                item.el.style.transform = `translate3d(0px, 0px, 0px)`;
+              }
+              return;
+            }
+
             const currentLeft = item.baseLeft - (item.isFixed ? 0 : window.scrollX);
             const currentTop = item.baseTop - (item.isFixed ? 0 : window.scrollY);
             const currentRight = currentLeft + item.width;
@@ -1006,12 +1374,13 @@ document.addEventListener('DOMContentLoaded', () => {
             const dy = Math.max(currentTop - mouseY, 0, mouseY - currentBottom);
             const distance = Math.sqrt(dx*dx + dy*dy);
             
-            if (distance < 50 && !isTouch) {
+            if (distance < 20 && !isTouch) {
               if (item.isMagnetic) {
                 const distX = mouseX - centerX;
                 const distY = mouseY - centerY;
-                const pullX = distX * 0.2; // Magnetic pull intensity
-                const pullY = distY * 0.2;
+                const clamp = (val, max) => Math.max(-max, Math.min(max, val));
+                const pullX = clamp(distX * 0.06, 5);
+                const pullY = clamp(distY * 0.06, 5);
                 
                 item.el.classList.add('pulling');
                 item.el.style.transform = `translate3d(${pullX}px, ${pullY}px, 0px)`;
@@ -1028,23 +1397,9 @@ document.addEventListener('DOMContentLoaded', () => {
             }
           });
 
-          // Update Target States
-          if (isMouseDown) {
-            targetScale = 0.5;
-            targetOpacity = 1;
-          } else if (isHoveringInteractive) {
-            targetScale = 2.5;
-            targetOpacity = 0.5;
-          } else {
-            targetScale = 1;
-            targetOpacity = 1;
-          }
-
-          currentScale = lerp(currentScale, targetScale, 0.15);
-          currentOpacity = lerp(currentOpacity, targetOpacity, 0.15);
-          
-          cursor.style.transform = `translate3d(${cursorX - 12}px, ${cursorY - 12}px, 0) scale(${currentScale})`;
-          cursor.style.opacity = currentOpacity;
+          cursor.style.transform = `translate3d(${cursorX}px, ${cursorY}px, 0) translate(-50%, -50%) scale(${isMouseDown ? 0.7 : 1})`;
+          cursorRing.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
+          cursorRing.classList.toggle('is-hovering', isHoveringInteractive && !cursorRing.classList.contains('is-labeled'));
 
           // 8. Smooth Scroll Parallax
           targetScrollY = window.scrollY;
@@ -1056,11 +1411,12 @@ document.addEventListener('DOMContentLoaded', () => {
             el.style.transform = `translate3d(0, ${yOffset}px, 0)`;
           });
 
-          // 9. Smooth Mouse Parallax
+          // 9. Smooth Mouse Parallax (subtle)
           mouseParallaxElements.forEach(el => {
             const depth = parseFloat(el.getAttribute('data-parallax-depth')) || 20;
-            const moveX = (cursorX - window.innerWidth / 2) / depth;
-            const moveY = (cursorY - window.innerHeight / 2) / depth;
+            const clampParallax = (v) => Math.max(-12, Math.min(12, v));
+            const moveX = clampParallax((cursorX - window.innerWidth / 2) / (depth * 2.5));
+            const moveY = clampParallax((cursorY - window.innerHeight / 2) / (depth * 2.5));
             
             if (el.classList.contains('hero-image-wrapper')) {
               el.style.transform = `translate3d(calc(-50% + ${moveX}px), ${moveY}px, 0)`;
@@ -1114,5 +1470,6 @@ document.addEventListener('DOMContentLoaded', () => {
         requestAnimationFrame(render);
       });
     </script>
+    <script src="./js/main.js"></script>
   </body>
 </html>
