@@ -440,95 +440,545 @@
     </div>
 
     <div class="wholesec">
+      <!-- Sculptural Harmonic Interference Wave Transition -->
+      <div class="hero-horizon" aria-hidden="true">
+        <div class="hero-horizon-glow"></div>
+        <svg
+          class="hero-horizon-svg"
+          viewBox="0 0 1440 100"
+          preserveAspectRatio="none"
+          focusable="false"
+        >
+          <defs>
+            <linearGradient id="horizon-gold-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#e8cb00" stop-opacity="0" />
+              <stop offset="16%" stop-color="#e8cb00" stop-opacity="0.2" />
+              <stop offset="48%" stop-color="#e8cb00" stop-opacity="0.78" />
+              <stop offset="62%" stop-color="#fff4a3" stop-opacity="0.98" />
+              <stop offset="76%" stop-color="#e8cb00" stop-opacity="0.7" />
+              <stop offset="92%" stop-color="#e8cb00" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="#e8cb00" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="horizon-echo-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+              <stop offset="22%" stop-color="#ffffff" stop-opacity="0.08" />
+              <stop offset="44%" stop-color="#ffffff" stop-opacity="0.28" />
+              <stop offset="74%" stop-color="#ffffff" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="horizon-whisper-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#e8cb00" stop-opacity="0" />
+              <stop offset="30%" stop-color="#e8cb00" stop-opacity="0.18" />
+              <stop offset="58%" stop-color="#e8cb00" stop-opacity="0.38" />
+              <stop offset="86%" stop-color="#e8cb00" stop-opacity="0.08" />
+              <stop offset="100%" stop-color="#e8cb00" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <path
+            id="horizon-white-cap"
+            fill="#ffffff"
+            d="M 0,0 L 1440,0 L 1440,46 C 1220,46 1120,16 920,24 C 720,32 610,76 410,66 C 210,56 120,38 0,42 Z"
+          />
+          <path
+            id="horizon-whisper-line"
+            fill="none"
+            stroke="url(#horizon-whisper-grad)"
+            stroke-width="0.9"
+            stroke-dasharray="5 9"
+            vector-effect="non-scaling-stroke"
+            d="M 0,58 C 190,62 320,38 560,64 C 800,90 980,28 1190,46 C 1300,56 1380,62 1440,60"
+          />
+          <path
+            id="horizon-echo-line"
+            fill="none"
+            stroke="url(#horizon-echo-grad)"
+            stroke-width="0.95"
+            vector-effect="non-scaling-stroke"
+            d="M 0,48 C 200,32 360,82 620,56 C 880,30 1080,68 1280,44 C 1360,36 1410,48 1440,52"
+          />
+          <path
+            id="horizon-gold-crest"
+            fill="none"
+            stroke="url(#horizon-gold-grad)"
+            stroke-width="1.45"
+            vector-effect="non-scaling-stroke"
+            d="M 0,42 C 120,38 210,56 410,66 C 610,76 720,32 920,24 C 1120,16 1220,46 1440,46"
+          />
+        </svg>
+      </div>
+
       <!-- About me -->
-      <div id="aboutpage" class="bgblack">
+      <section id="aboutpage" class="bgblack about-section" aria-labelledby="about-heading">
         <div class="container">
-          <div class="aboutme">
-            <h2 class="sechead">about me</h2>
-            <div class="row">
-              <div class="col-lg-4" style="margin: 0 auto 30px auto;">
-                <div class="abtdata">
-                  <p>
-                    I specialize in "vibe coding" and leveraging AI to rapidly create stunning websites and applications. 
-                    By combining my <span id="experience-years"></span> years of experience in web technologies with the power of artificial 
-                    intelligence, I build dynamic, highly interactive, and premium digital products. I'm passionate about 
-                    crafting lucid and minimal designs that offer a seamless user experience. I've collaborated with startups and 
-                    enterprises to deliver exceptional solutions, and I'm always exploring new ways to push the boundaries of 
-                    web development using AI.
-                  </p>
-                </div>
-              </div>
-              <div class="col-lg-4" style="margin: 30px auto">
-                <div class="perdp">
+          <div class="about-spread">
+            <div class="about-header-bar">
+              <h2 id="about-heading" class="about-heading">about me</h2>
+            </div>
+
+            <div class="about-grid">
+              <!-- Left: Atmospheric Chiaroscuro Portrait Stage -->
+              <div class="about-portrait-col">
+                <div class="about-portrait-stage">
+                  <span class="about-stage-tick about-tick-tl" aria-hidden="true"></span>
+                  <span class="about-stage-tick about-tick-tr" aria-hidden="true"></span>
+                  <span class="about-stage-tick about-tick-bl" aria-hidden="true"></span>
+                  <span class="about-stage-tick about-tick-br" aria-hidden="true"></span>
+
+                  <div class="dp-wave-aura about-wave-aura" aria-hidden="true"></div>
+                  <img
+                    src="./src/profile1.png"
+                    alt="Portrait of Mohammed Roshan M"
+                    class="about-portrait-img"
+                    width="622"
+                    height="622"
+                    loading="lazy"
+                    decoding="async"
+                  />
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    viewBox="-14 -14 128 128"
-                    id="star-svg"
+                    viewBox="-24 -24 148 148"
+                    id="dp-wave-svg"
+                    class="dp-wave-svg about-wave-svg"
                     aria-hidden="true"
                   >
+                    <defs>
+                      <linearGradient
+                        id="dp-wave-gold"
+                        x1="-12"
+                        y1="-12"
+                        x2="112"
+                        y2="112"
+                        gradientUnits="userSpaceOnUse"
+                      >
+                        <stop offset="0%" stop-color="#fff4a3" stop-opacity="0.98" />
+                        <stop offset="32%" stop-color="#e8cb00" stop-opacity="0.92" />
+                        <stop offset="68%" stop-color="#9e8600" stop-opacity="0.28" />
+                        <stop offset="100%" stop-color="#e8cb00" stop-opacity="0.88" />
+                      </linearGradient>
+                      <linearGradient
+                        id="dp-wave-echo"
+                        x1="112"
+                        y1="-12"
+                        x2="-12"
+                        y2="112"
+                        gradientUnits="userSpaceOnUse"
+                      >
+                        <stop offset="0%" stop-color="#e8cb00" stop-opacity="0.58" />
+                        <stop offset="50%" stop-color="#e8cb00" stop-opacity="0.12" />
+                        <stop offset="100%" stop-color="#fff2a6" stop-opacity="0.48" />
+                      </linearGradient>
+                      <linearGradient
+                        id="dp-wave-whisper"
+                        x1="-12"
+                        y1="112"
+                        x2="112"
+                        y2="-12"
+                        gradientUnits="userSpaceOnUse"
+                      >
+                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.30" />
+                        <stop offset="52%" stop-color="#b8b8b8" stop-opacity="0.06" />
+                        <stop offset="100%" stop-color="#e8cb00" stop-opacity="0.28" />
+                      </linearGradient>
+                      <radialGradient id="dp-node-halo-grad" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#fff4a3" stop-opacity="0.85" />
+                        <stop offset="55%" stop-color="#e8cb00" stop-opacity="0.28" />
+                        <stop offset="100%" stop-color="#e8cb00" stop-opacity="0" />
+                      </radialGradient>
+                    </defs>
+
+                    <circle
+                      class="dp-wave-rim"
+                      cx="50"
+                      cy="50"
+                      r="50"
+                      fill="none"
+                    />
                     <path
+                      id="dp-wave-arc"
+                      class="dp-wave-arc"
                       fill="none"
                       stroke="#e8cb00"
-                      stroke-width="1.2"
-                      stroke-linecap="round"
-                      id="star-path"
-                      d="M 0, 50 a 50,50 0 1,1 100,0 a 50,50 0 1,1 -100,0"
-                    ></path>
+                    />
+                    <path
+                      id="dp-wave-outer"
+                      class="dp-wave-outer"
+                      fill="none"
+                      stroke="url(#dp-wave-whisper)"
+                    />
+                    <path
+                      id="dp-wave-mid"
+                      class="dp-wave-mid"
+                      fill="none"
+                      stroke="url(#dp-wave-echo)"
+                    />
+                    <path
+                      id="dp-wave-core"
+                      class="dp-wave-core"
+                      fill="none"
+                      stroke="url(#dp-wave-gold)"
+                    />
+
+                    <circle
+                      id="dp-node-core-halo"
+                      class="dp-node-halo"
+                      cx="50"
+                      cy="0"
+                      r="4.2"
+                      fill="url(#dp-node-halo-grad)"
+                    />
+                    <circle id="dp-node-core" class="dp-node-core" cx="50" cy="0" r="1.45" />
+                    <circle id="dp-node-mid" class="dp-node-mid" cx="50" cy="0" r="1.1" />
+                    <circle id="dp-node-outer" class="dp-node-outer" cx="50" cy="0" r="0.85" />
                   </svg>
                 </div>
               </div>
-              <div class="col-lg-4" style="margin: 30px auto 0 auto">
-                <div class="bio-bento-grid">
-                  <div class="bio-bento-card">
-                    <span class="bio-bento-label">Name</span>
-                    <p class="bio-bento-value">Mohammed Roshan M</p>
+
+              <!-- Right: Editorial Story, Hairline Dossier & Anchored Actions -->
+              <div class="about-editorial">
+                <p class="about-statement">
+                  <span id="experience-years">9</span> years of web craft, accelerated by AI.
+                </p>
+                <p class="about-bio">
+                  I specialize in &ldquo;vibe coding&rdquo; and AI-assisted development to turn
+                  ideas into fast, interactive websites and apps. Working with startups and
+                  enterprises, I focus on lucid, minimal design that feels effortless on every
+                  screen.
+                </p>
+
+                <dl class="about-ledger" aria-label="Personal details">
+                  <div class="about-ledger-row">
+                    <dt class="about-ledger-key">Name</dt>
+                    <dd class="about-ledger-val">Mohammed Roshan M</dd>
                   </div>
-                  <div class="bio-bento-card">
-                    <span class="bio-bento-label">Age</span>
-                    <p class="bio-bento-value my-age">26</p>
+                  <div class="about-ledger-row">
+                    <dt class="about-ledger-key">Age</dt>
+                    <dd class="about-ledger-val my-age">30</dd>
                   </div>
-                  <div class="bio-bento-card">
-                    <span class="bio-bento-label">Qualification</span>
-                    <p class="bio-bento-value">MCA</p>
+                  <div class="about-ledger-row">
+                    <dt class="about-ledger-key">Qualification</dt>
+                    <dd class="about-ledger-val">MCA</dd>
                   </div>
-                  <div class="bio-bento-card">
-                    <span class="bio-bento-label">Location</span>
-                    <p class="bio-bento-value">Kochi, Kerala</p>
+                  <div class="about-ledger-row">
+                    <dt class="about-ledger-key">Location</dt>
+                    <dd class="about-ledger-val">Kochi, Kerala</dd>
                   </div>
+                </dl>
+
+                <div class="about-actions">
+                  <a
+                    href="./src/Roshan_CV.pdf"
+                    download="Roshan_CV.pdf"
+                    class="about-cv-cta"
+                    aria-label="Download Mohammed Roshan M's CV (PDF, 4.5 MB)"
+                  >
+                    <svg
+                      class="about-cv-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="7 10 12 15 17 10"></polyline>
+                      <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span class="about-cv-label">Download CV</span>
+                    <span class="about-cv-meta">PDF, 4.5 MB</span>
+                  </a>
+                  <a href="#contactspage" class="about-secondary-cta">Start a project</a>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="cvdown">Download CV<a href="./src/Roshan_CV.pdf" aria-label="Download Mohammed Roshan M's CV (PDF)"></a></div>
-
           <!-- Interactive Design & AI Workflow Process -->
-          <div class="process-section">
-            <div class="topdetail">how i craft products</div>
-            <div class="process-steps" role="tablist" aria-label="Design and development process">
-              <button type="button" class="process-step active" role="tab" aria-selected="true" data-step="0">
-                <span class="process-num">01</span>
-                <span class="process-name">Discover</span>
-              </button>
-              <button type="button" class="process-step" role="tab" aria-selected="false" data-step="1">
-                <span class="process-num">02</span>
-                <span class="process-name">Prototype</span>
-              </button>
-              <button type="button" class="process-step" role="tab" aria-selected="false" data-step="2">
-                <span class="process-num">03</span>
-                <span class="process-name">AI-Build</span>
-              </button>
-              <button type="button" class="process-step" role="tab" aria-selected="false" data-step="3">
-                <span class="process-num">04</span>
-                <span class="process-name">Polish</span>
-              </button>
+          <section class="process-section" aria-labelledby="process-heading">
+            <h3 id="process-heading" class="topdetail">how i craft products</h3>
+            <div class="process-ledger" data-active-step="0">
+              <!-- Step 01: Discover -->
+              <div class="process-item is-active" data-step="0">
+                <button
+                  type="button"
+                  id="process-trigger-0"
+                  class="process-step active"
+                  aria-expanded="true"
+                  aria-controls="process-detail-0"
+                  data-step="0"
+                >
+                  <span class="process-num">01</span>
+                  <span class="process-title-wrap">
+                    <span class="process-name process-name-outline">Discover</span>
+                    <span class="process-name process-name-fill" aria-hidden="true">Discover</span>
+                  </span>
+                  <span class="process-cue">Goals &amp; flows</span>
+                  <span class="process-toggle-mark" aria-hidden="true"></span>
+                  <span class="process-rule-sweep" aria-hidden="true"></span>
+                </button>
+                <div
+                  id="process-detail-0"
+                  class="process-detail"
+                  role="region"
+                  aria-labelledby="process-trigger-0"
+                >
+                  <div class="process-detail-inner">
+                    <div class="craft-artboard" aria-hidden="true">
+                      <span class="artboard-corner artboard-corner-tl"></span>
+                      <span class="artboard-corner artboard-corner-tr"></span>
+                      <span class="artboard-corner artboard-corner-bl"></span>
+                      <span class="artboard-corner artboard-corner-br"></span>
+                      <svg class="craft-svg craft-svg-discover" viewBox="0 0 360 176" fill="none" focusable="false">
+                        <defs>
+                          <radialGradient id="craft-goal-glow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#e8cb00" stop-opacity="0.34" />
+                            <stop offset="100%" stop-color="#e8cb00" stop-opacity="0" />
+                          </radialGradient>
+                        </defs>
+                        <!-- Subtle measurement axes -->
+                        <line x1="28" y1="88" x2="332" y2="88" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 5" />
+                        <line x1="180" y1="22" x2="180" y2="154" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 5" />
+                        <!-- Flow paths -->
+                        <path class="craft-draw-path" pathLength="1" d="M 48 88 C 96 88, 108 42, 166 42 C 224 42, 240 88, 296 88" stroke="rgba(255,255,255,0.42)" stroke-width="1.2" />
+                        <path class="craft-draw-path" pathLength="1" d="M 48 88 C 96 88, 108 134, 166 134 C 224 134, 240 88, 296 88" stroke="rgba(255,255,255,0.24)" stroke-width="1.2" />
+                        <path class="craft-draw-path craft-draw-gold" pathLength="1" d="M 48 88 L 296 88" stroke="#e8cb00" stroke-width="1.5" />
+                        <!-- Focal aura -->
+                        <circle class="craft-node-halo" cx="296" cy="88" r="28" fill="url(#craft-goal-glow)" />
+                        <circle class="craft-ring-pulse" cx="296" cy="88" r="16" stroke="#e8cb00" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="4 4" />
+                        <!-- Nodes -->
+                        <circle cx="48" cy="88" r="5" fill="#0e0e0e" stroke="rgba(255,255,255,0.85)" stroke-width="1.5" />
+                        <circle cx="166" cy="42" r="4" fill="#0e0e0e" stroke="rgba(255,255,255,0.65)" stroke-width="1.3" />
+                        <circle cx="166" cy="134" r="4" fill="#0e0e0e" stroke="rgba(255,255,255,0.42)" stroke-width="1.3" />
+                        <circle cx="166" cy="88" r="4.5" fill="#e8cb00" />
+                        <circle cx="296" cy="88" r="6" fill="#e8cb00" />
+                        <circle cx="296" cy="88" r="2" fill="#0b0b0b" />
+                        <!-- Minimal labels -->
+                        <text x="48" y="114" text-anchor="middle" fill="#b8b8b8" font-size="10" font-family="Montserrat, sans-serif" font-weight="500">brief</text>
+                        <text x="166" y="27" text-anchor="middle" fill="#9c9c9c" font-size="10" font-family="Montserrat, sans-serif" font-weight="400">voice</text>
+                        <text x="166" y="156" text-anchor="middle" fill="#8f8f8f" font-size="10" font-family="Montserrat, sans-serif" font-weight="400">context</text>
+                        <text x="166" y="75" text-anchor="middle" fill="#f0d946" font-size="10" font-family="Montserrat, sans-serif" font-weight="600">flows</text>
+                        <text x="296" y="128" text-anchor="middle" fill="#ffffff" font-size="10.5" font-family="Montserrat, sans-serif" font-weight="600">clarity</text>
+                      </svg>
+                    </div>
+                    <p class="process-panel-text">
+                      Clarifying user goals, brand voice, and core flows before opening a design canvas—ensuring every screen solves a real problem.
+                    </p>
+                    <ul class="process-meta-list" aria-label="Discover focus areas">
+                      <li>User goals</li>
+                      <li>Brand voice</li>
+                      <li>Core flows</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 02: Prototype -->
+              <div class="process-item" data-step="1">
+                <button
+                  type="button"
+                  id="process-trigger-1"
+                  class="process-step"
+                  aria-expanded="false"
+                  aria-controls="process-detail-1"
+                  data-step="1"
+                >
+                  <span class="process-num">02</span>
+                  <span class="process-title-wrap">
+                    <span class="process-name process-name-outline">Prototype</span>
+                    <span class="process-name process-name-fill" aria-hidden="true">Prototype</span>
+                  </span>
+                  <span class="process-cue">Figma &amp; motion</span>
+                  <span class="process-toggle-mark" aria-hidden="true"></span>
+                  <span class="process-rule-sweep" aria-hidden="true"></span>
+                </button>
+                <div
+                  id="process-detail-1"
+                  class="process-detail"
+                  role="region"
+                  aria-labelledby="process-trigger-1"
+                >
+                  <div class="process-detail-inner">
+                    <div class="craft-artboard" aria-hidden="true">
+                      <span class="artboard-corner artboard-corner-tl"></span>
+                      <span class="artboard-corner artboard-corner-tr"></span>
+                      <span class="artboard-corner artboard-corner-bl"></span>
+                      <span class="artboard-corner artboard-corner-br"></span>
+                      <svg class="craft-svg craft-svg-prototype" viewBox="0 0 360 176" fill="none" focusable="false">
+                        <!-- Left: minimalist wireframe artboard -->
+                        <rect x="26" y="28" width="136" height="118" rx="4" stroke="rgba(255,255,255,0.28)" stroke-width="1" />
+                        <line x1="26" y1="48" x2="162" y2="48" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+                        <line x1="38" y1="38" x2="64" y2="38" stroke="rgba(255,255,255,0.55)" stroke-width="2" stroke-linecap="round" />
+                        <line x1="128" y1="38" x2="150" y2="38" stroke="#e8cb00" stroke-width="2" stroke-linecap="round" />
+                        <rect x="38" y="60" width="66" height="36" rx="2" stroke="rgba(255,255,255,0.3)" stroke-width="1" />
+                        <rect x="112" y="60" width="38" height="36" rx="2" stroke="#e8cb00" stroke-opacity="0.7" stroke-width="1" />
+                        <line x1="38" y1="112" x2="112" y2="112" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" stroke-linecap="round" />
+                        <line x1="38" y1="124" x2="88" y2="124" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" stroke-linecap="round" />
+                        <line x1="112" y1="128" x2="150" y2="128" stroke="#e8cb00" stroke-width="1.5" stroke-linecap="round" />
+                        <!-- Dimension ticks -->
+                        <line x1="26" y1="156" x2="162" y2="156" stroke="rgba(255,255,255,0.16)" stroke-width="0.9" />
+                        <line x1="26" y1="152" x2="26" y2="160" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+                        <line x1="162" y1="152" x2="162" y2="160" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+                        <text x="94" y="168" text-anchor="middle" fill="#8f8f8f" font-size="9.5" font-family="Montserrat, sans-serif">grid rhythm</text>
+                        <!-- Right: cubic-bezier(0.23, 1, 0.32, 1) curve -->
+                        <line x1="198" y1="138" x2="328" y2="138" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
+                        <line x1="198" y1="30" x2="198" y2="138" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
+                        <line x1="198" y1="138" x2="328" y2="30" stroke="rgba(255,255,255,0.16)" stroke-width="1" stroke-dasharray="3 4" />
+                        <!-- Bezier control handles -->
+                        <line x1="198" y1="138" x2="228" y2="30" stroke="rgba(232,203,0,0.35)" stroke-width="1" />
+                        <line x1="328" y1="30" x2="240" y2="30" stroke="rgba(232,203,0,0.35)" stroke-width="1" />
+                        <path class="craft-draw-path craft-draw-gold" pathLength="1" d="M 198 138 C 228 30, 240 30, 328 30" stroke="#e8cb00" stroke-width="2" stroke-linecap="round" />
+                        <circle cx="228" cy="30" r="3" fill="#0b0b0b" stroke="#e8cb00" stroke-width="1.3" />
+                        <circle cx="240" cy="30" r="3" fill="#0b0b0b" stroke="#e8cb00" stroke-width="1.3" />
+                        <circle cx="198" cy="138" r="3.5" fill="#ffffff" />
+                        <circle cx="328" cy="30" r="3.5" fill="#e8cb00" />
+                        <text x="263" y="168" text-anchor="middle" fill="#a8a8a8" font-size="9.5" font-family="Montserrat, sans-serif">ease-out-expo</text>
+                      </svg>
+                    </div>
+                    <p class="process-panel-text">
+                      Translating concepts into interactive wireframes and Figma systems with intentional spacing, hierarchy, and micro-interaction timing.
+                    </p>
+                    <ul class="process-meta-list" aria-label="Prototype focus areas">
+                      <li>Wireframes</li>
+                      <li>Figma systems</li>
+                      <li>Motion timing</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 03: AI-Build -->
+              <div class="process-item" data-step="2">
+                <button
+                  type="button"
+                  id="process-trigger-2"
+                  class="process-step"
+                  aria-expanded="false"
+                  aria-controls="process-detail-2"
+                  data-step="2"
+                >
+                  <span class="process-num">03</span>
+                  <span class="process-title-wrap">
+                    <span class="process-name process-name-outline">AI-Build</span>
+                    <span class="process-name process-name-fill" aria-hidden="true">AI-Build</span>
+                  </span>
+                  <span class="process-cue">Speed &amp; code</span>
+                  <span class="process-toggle-mark" aria-hidden="true"></span>
+                  <span class="process-rule-sweep" aria-hidden="true"></span>
+                </button>
+                <div
+                  id="process-detail-2"
+                  class="process-detail"
+                  role="region"
+                  aria-labelledby="process-trigger-2"
+                >
+                  <div class="process-detail-inner">
+                    <div class="craft-artboard" aria-hidden="true">
+                      <span class="artboard-corner artboard-corner-tl"></span>
+                      <span class="artboard-corner artboard-corner-tr"></span>
+                      <span class="artboard-corner artboard-corner-bl"></span>
+                      <span class="artboard-corner artboard-corner-br"></span>
+                      <svg class="craft-svg craft-svg-build" viewBox="0 0 360 176" fill="none" focusable="false">
+                        <!-- Left brackets: intent tokens -->
+                        <path d="M 48 34 L 36 34 L 36 142 L 48 142" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" />
+                        <line x1="52" y1="54" x2="108" y2="54" stroke="rgba(255,255,255,0.52)" stroke-width="2" stroke-linecap="round" />
+                        <line x1="52" y1="74" x2="94" y2="74" stroke="#e8cb00" stroke-width="2" stroke-linecap="round" />
+                        <line x1="52" y1="94" x2="114" y2="94" stroke="rgba(255,255,255,0.34)" stroke-width="2" stroke-linecap="round" />
+                        <line x1="52" y1="114" x2="86" y2="114" stroke="rgba(255,255,255,0.24)" stroke-width="2" stroke-linecap="round" />
+                        <!-- Signal lines converging -->
+                        <path class="craft-draw-path" pathLength="1" d="M 122 54 C 154 54, 152 88, 178 88" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
+                        <path class="craft-draw-path craft-draw-gold" pathLength="1" d="M 106 74 C 142 74, 148 88, 178 88" stroke="#e8cb00" stroke-width="1.3" />
+                        <path class="craft-draw-path" pathLength="1" d="M 126 94 C 154 94, 156 88, 178 88" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
+                        <circle cx="178" cy="88" r="4.5" fill="#e8cb00" />
+                        <!-- Output responsive layers -->
+                        <path class="craft-draw-path craft-draw-gold" pathLength="1" d="M 183 88 L 208 88" stroke="#e8cb00" stroke-width="1.3" />
+                        <rect x="210" y="34" width="114" height="22" rx="3" stroke="rgba(255,255,255,0.38)" stroke-width="1" />
+                        <rect x="210" y="64" width="66" height="44" rx="3" stroke="#e8cb00" stroke-opacity="0.78" stroke-width="1" />
+                        <rect x="284" y="64" width="40" height="44" rx="3" stroke="rgba(255,255,255,0.28)" stroke-width="1" />
+                        <rect x="210" y="116" width="114" height="22" rx="3" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
+                        <!-- Sweep hairline -->
+                        <line class="craft-build-scan" x1="210" y1="30" x2="210" y2="142" stroke="#e8cb00" stroke-width="1.2" stroke-opacity="0.85" />
+                        <text x="80" y="164" text-anchor="middle" fill="#9a9a9a" font-size="9.5" font-family="Montserrat, sans-serif">intent</text>
+                        <text x="267" y="164" text-anchor="middle" fill="#d0d0d0" font-size="9.5" font-family="Montserrat, sans-serif">shipped UI</text>
+                      </svg>
+                    </div>
+                    <p class="process-panel-text">
+                      Combining modern frontend craft with AI-assisted vibe coding to ship responsive, production-ready interfaces at speed.
+                    </p>
+                    <ul class="process-meta-list" aria-label="AI-Build focus areas">
+                      <li>Vibe coding</li>
+                      <li>Responsive UI</li>
+                      <li>Production build</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 04: Polish -->
+              <div class="process-item" data-step="3">
+                <button
+                  type="button"
+                  id="process-trigger-3"
+                  class="process-step"
+                  aria-expanded="false"
+                  aria-controls="process-detail-3"
+                  data-step="3"
+                >
+                  <span class="process-num">04</span>
+                  <span class="process-title-wrap">
+                    <span class="process-name process-name-outline">Polish</span>
+                    <span class="process-name process-name-fill" aria-hidden="true">Polish</span>
+                  </span>
+                  <span class="process-cue">A11y &amp; craft</span>
+                  <span class="process-toggle-mark" aria-hidden="true"></span>
+                  <span class="process-rule-sweep" aria-hidden="true"></span>
+                </button>
+                <div
+                  id="process-detail-3"
+                  class="process-detail"
+                  role="region"
+                  aria-labelledby="process-trigger-3"
+                >
+                  <div class="process-detail-inner">
+                    <div class="craft-artboard" aria-hidden="true">
+                      <span class="artboard-corner artboard-corner-tl"></span>
+                      <span class="artboard-corner artboard-corner-tr"></span>
+                      <span class="artboard-corner artboard-corner-bl"></span>
+                      <span class="artboard-corner artboard-corner-br"></span>
+                      <svg class="craft-svg craft-svg-polish" viewBox="0 0 360 176" fill="none" focusable="false">
+                        <!-- Concentric acoustic/precision rings echoing dp-wave -->
+                        <line x1="88" y1="88" x2="272" y2="88" stroke="rgba(255,255,255,0.1)" stroke-width="1" />
+                        <line x1="180" y1="14" x2="180" y2="162" stroke="rgba(255,255,255,0.1)" stroke-width="1" />
+                        <circle class="craft-orbit-outer" cx="180" cy="88" r="64" stroke="rgba(255,255,255,0.18)" stroke-width="1" stroke-dasharray="10 12 4 14" />
+                        <circle class="craft-draw-path" pathLength="1" cx="180" cy="88" r="46" stroke="rgba(232,203,0,0.48)" stroke-width="1.2" />
+                        <circle cx="180" cy="88" r="28" stroke="rgba(255,255,255,0.45)" stroke-width="1" />
+                        <circle cx="180" cy="88" r="5" fill="#e8cb00" />
+                        <!-- Orbital calibration nodes -->
+                        <circle cx="180" cy="42" r="2.5" fill="#ffffff" />
+                        <circle cx="226" cy="88" r="2.5" fill="#e8cb00" />
+                        <circle cx="134" cy="88" r="2.5" fill="rgba(255,255,255,0.65)" />
+                        <!-- Quiet precision readouts -->
+                        <text x="64" y="42" text-anchor="middle" fill="#a8a8a8" font-size="10" font-family="Montserrat, sans-serif" font-weight="500">4.5+ AA</text>
+                        <text x="296" y="42" text-anchor="middle" fill="#f0d946" font-size="10" font-family="Montserrat, sans-serif" font-weight="600">60 fps</text>
+                        <text x="296" y="138" text-anchor="middle" fill="#a8a8a8" font-size="10" font-family="Montserrat, sans-serif" font-weight="500">180 ms</text>
+                        <text x="64" y="138" text-anchor="middle" fill="#a8a8a8" font-size="10" font-family="Montserrat, sans-serif" font-weight="500">reduced</text>
+                      </svg>
+                    </div>
+                    <p class="process-panel-text">
+                      Refining keyboard accessibility, reduced-motion fallbacks, and tactile hover and scroll details until the interface feels effortless.
+                    </p>
+                    <ul class="process-meta-list" aria-label="Polish focus areas">
+                      <li>Accessibility</li>
+                      <li>Reduced motion</li>
+                      <li>Tactile details</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="process-panel" id="process-panel" role="tabpanel">
-              <p class="process-panel-text" id="process-panel-text">
-                Clarifying user goals, brand voice, and core flows before opening a design canvas—ensuring every screen solves a real problem.
-              </p>
-            </div>
-          </div>
+          </section>
           <div class="topdetail">Technologies I work on</div>
           <div class="tech-slider-container">
             <div class="tech-slider">
@@ -673,7 +1123,7 @@
             </div>
             </div>
             </div>
-          </div>
+          </section>
 
       <!-- projects page -->
       <div id="projectspage" class="propage">
@@ -1622,7 +2072,9 @@ document.addEventListener('DOMContentLoaded', () => {
               el.classList.contains('process-step') ||
               el.classList.contains('cmd-trigger-btn') ||
               el.classList.contains('hero-scroll-cue') ||
-              el.classList.contains('footer-promo-card');
+              el.classList.contains('footer-promo-card') ||
+              el.classList.contains('about-cv-cta') ||
+              el.classList.contains('about-secondary-cta');
             
             if (!skipMagnetic) {
               el.classList.add('magnetic');

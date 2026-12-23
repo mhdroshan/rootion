@@ -118,11 +118,9 @@ document.addEventListener('DOMContentLoaded', () => {
    * 4. Scroll Reveal Choreography & About Wave-Ripple
    * ---------------------------------------------------------------------- */
   const aboutWaveItems = [
-    document.querySelector('#aboutpage .sechead'),
-    document.querySelector('#aboutpage .abtdata'),
-    document.querySelector('#aboutpage .perdp'),
-    ...document.querySelectorAll('#aboutpage .bio-bento-card'),
-    document.querySelector('#aboutpage .cvdown'),
+    document.querySelector('#aboutpage .about-header-bar'),
+    document.querySelector('#aboutpage .about-portrait-stage'),
+    document.querySelector('#aboutpage .about-editorial'),
   ].filter(Boolean);
 
   if (!prefersReducedMotion && 'IntersectionObserver' in window) {
@@ -179,31 +177,65 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ------------------------------------------------------------------------
-   * 5. Interactive Design & AI Workflow Process
+   * 5. Interactive Design & AI Workflow Process Ledger
    * ---------------------------------------------------------------------- */
-  const processCopy = [
-    'Clarifying user goals, brand voice, and core flows before opening a design canvas—ensuring every screen solves a real problem.',
-    'Translating concepts into interactive wireframes and Figma systems with intentional spacing, hierarchy, and micro-interaction timing.',
-    'Combining modern frontend craft with AI-assisted vibe coding to ship responsive, production-ready interfaces at speed.',
-    'Refining keyboard accessibility, reduced-motion fallbacks, and tactile hover/scroll details until the interface feels effortless.',
-  ];
-  const processSteps = document.querySelectorAll('.process-step');
-  const processPanelText = document.getElementById('process-panel-text');
+  const processLedger = document.querySelector('.process-ledger');
+  const processItems = Array.from(document.querySelectorAll('.process-item'));
+  const processSteps = Array.from(document.querySelectorAll('.process-step'));
+  const finePointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
 
-  processSteps.forEach((btn) => {
+  const setActiveProcessStep = (targetIdx, shouldFocus = false) => {
+    const total = processItems.length;
+    if (!total) return;
+    const idx = ((targetIdx % total) + total) % total;
+
+    if (processLedger) {
+      processLedger.setAttribute('data-active-step', String(idx));
+    }
+
+    processItems.forEach((item, i) => {
+      const isActive = i === idx;
+      item.classList.toggle('is-active', isActive);
+    });
+
+    processSteps.forEach((btn, i) => {
+      const isActive = i === idx;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-expanded', String(isActive));
+      if (isActive && shouldFocus) {
+        btn.focus();
+      }
+    });
+  };
+
+  processSteps.forEach((btn, idx) => {
     btn.addEventListener('click', () => {
-      const idx = parseInt(btn.getAttribute('data-step'), 10);
-      processSteps.forEach((s) => {
-        const isSelected = s === btn;
-        s.classList.toggle('active', isSelected);
-        s.setAttribute('aria-selected', String(isSelected));
-      });
-      if (processPanelText && processCopy[idx]) {
-        processPanelText.style.opacity = '0';
-        setTimeout(() => {
-          processPanelText.textContent = processCopy[idx];
-          processPanelText.style.opacity = '1';
-        }, 120);
+      setActiveProcessStep(idx);
+    });
+
+    btn.addEventListener('pointerenter', (e) => {
+      if (
+        e.pointerType === 'mouse' &&
+        finePointerQuery.matches &&
+        window.innerWidth >= 992
+      ) {
+        setActiveProcessStep(idx);
+      }
+    });
+
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        setActiveProcessStep(idx + 1, true);
+      } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        setActiveProcessStep(idx - 1, true);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        setActiveProcessStep(0, true);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        setActiveProcessStep(processSteps.length - 1, true);
       }
     });
   });
@@ -513,6 +545,7 @@ document.addEventListener('DOMContentLoaded', () => {
     attachCursorLabel('figure.snip1321', 'VIEW ↗');
     attachCursorLabel('.app-deck-card', 'PREVIEW');
     attachCursorLabel('.apk-download-btn, .app-quick-dl', 'GET APK ↓');
+    attachCursorLabel('.about-cv-cta', 'GET PDF ↓');
     attachCursorLabel('#cmd-trigger', '⌘K');
     attachCursorLabel('.send-btn', 'SEND');
     attachCursorLabel('.tech-slider-container', 'PAUSE');
@@ -621,15 +654,34 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ------------------------------------------------------------------------
-   * 12. Scroll-Driven Radial Wave Line Around DP
+   * 12. Scroll-Only Harmonic Acoustic Ripples Around DP (zero idle motion)
    * ---------------------------------------------------------------------- */
-  const starPath = document.getElementById('star-path');
+  const dpWaveSvg = document.getElementById('dp-wave-svg');
+  const dpWaveCore = document.getElementById('dp-wave-core');
+  const dpWaveMid = document.getElementById('dp-wave-mid');
+  const dpWaveOuter = document.getElementById('dp-wave-outer');
+  const dpWaveArc = document.getElementById('dp-wave-arc');
+  const dpWaveAura = document.querySelector('.dp-wave-aura');
+  const dpGradGold = document.getElementById('dp-wave-gold');
+  const dpGradEcho = document.getElementById('dp-wave-echo');
+  const dpGradWhisper = document.getElementById('dp-wave-whisper');
+  const dpNodeCore = document.getElementById('dp-node-core');
+  const dpNodeCoreHalo = document.getElementById('dp-node-core-halo');
+  const dpNodeMid = document.getElementById('dp-node-mid');
+  const dpNodeOuter = document.getElementById('dp-node-outer');
 
-  const buildRadialWavePath = (cx, cy, baseRadius, amplitude, lobes, phase, steps = 96) => {
+  const evalHarmonicRadius = (angle, cfg) =>
+    cfg.baseR +
+    cfg.a1 * Math.sin(cfg.l1 * angle + cfg.p1) +
+    cfg.a2 * Math.sin(cfg.l2 * angle + cfg.p2) +
+    cfg.a3 * Math.sin(cfg.l3 * angle + cfg.p3);
+
+  const buildHarmonicPath = (cx, cy, cfg, steps = 120) => {
     let d = '';
-    for (let i = 0; i <= steps; i++) {
-      const angle = (i / steps) * Math.PI * 2;
-      const r = baseRadius + amplitude * Math.sin(lobes * angle + phase);
+    const tau = Math.PI * 2;
+    for (let i = 0; i < steps; i++) {
+      const angle = (i / steps) * tau;
+      const r = evalHarmonicRadius(angle, cfg);
       const x = cx + r * Math.cos(angle);
       const y = cy + r * Math.sin(angle);
       d += i === 0 ? `M ${x.toFixed(2)},${y.toFixed(2)}` : ` L ${x.toFixed(2)},${y.toFixed(2)}`;
@@ -637,35 +689,162 @@ document.addEventListener('DOMContentLoaded', () => {
     return `${d} Z`;
   };
 
-  if (starPath) {
-    let dpRaf = false;
-    const starLen = starPath.getTotalLength ? starPath.getTotalLength() : 314;
+  const placeWaveNode = (el, cx, cy, angle, cfg) => {
+    if (!el) return;
+    const r = evalHarmonicRadius(angle, cfg);
+    el.setAttribute('cx', (cx + r * Math.cos(angle)).toFixed(2));
+    el.setAttribute('cy', (cy + r * Math.sin(angle)).toFixed(2));
+  };
 
-    const updateDpWave = () => {
-      dpRaf = false;
-      const y = window.scrollY;
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const scrollPct = Math.min(1, Math.max(0, y / maxScroll));
+  if (dpWaveSvg && dpWaveCore && dpWaveMid && dpWaveOuter && dpWaveArc) {
+    const CX = 50;
+    const CY = 50;
+    const PHASE_PER_PX = 0.0062;
 
-      const phase = y * 0.012;
-      const amp = prefersReducedMotion ? 1 : 2.4 + Math.sin(y * 0.009) * 1.4;
+    const renderDpWave = (scrollY, energy) => {
+      const phase = scrollY * PHASE_PER_PX;
+      const e = Math.min(1, Math.max(0, energy));
 
-      starPath.setAttribute('d', buildRadialWavePath(50, 50, 49, amp, 6, phase));
-      starPath.style.strokeDasharray = scrollPct >= 0.98 ? 'none' : '48 14';
-      starPath.style.strokeDashoffset = `${starLen - starLen * scrollPct * 6}`;
+      const coreCfg = {
+        baseR: 54.4 + e * 1.6,
+        a1: 1.85 + e * 1.05, l1: 3, p1: phase,
+        a2: 0.62 + e * 0.28, l2: 5, p2: -phase * 0.68 + 0.8,
+        a3: 0.14 + e * 0.08, l3: 8, p3: phase * 0.42 + 2.1,
+      };
+      const midCfg = {
+        baseR: 58.6 + e * 2.1,
+        a1: 1.95 + e * 1.05, l1: 4, p1: -phase * 0.88 + 1.1,
+        a2: 0.72 + e * 0.34, l2: 2, p2: phase * 0.56 + 0.4,
+        a3: 0.16 + e * 0.10, l3: 7, p3: -phase * 0.35 + 1.7,
+      };
+      const outerCfg = {
+        baseR: 62.4 + e * 2.3,
+        a1: 1.35 + e * 0.75, l1: 2, p1: phase * 0.52 + 2.2,
+        a2: 0.55 + e * 0.25, l2: 5, p2: -phase * 0.44 + 0.9,
+        a3: 0.12 + e * 0.08, l3: 6, p3: phase * 0.78 + 3.0,
+      };
+      const arcCfg = {
+        baseR: 68.4 + e * 2.4,
+        a1: 0.38 + e * 0.24, l1: 3, p1: -phase * 0.40 + 0.5,
+        a2: 0.14 + e * 0.08, l2: 6, p2: phase * 0.30,
+        a3: 0, l3: 0, p3: 0,
+      };
+
+      dpWaveCore.setAttribute('d', buildHarmonicPath(CX, CY, coreCfg, 128));
+      dpWaveMid.setAttribute('d', buildHarmonicPath(CX, CY, midCfg, 112));
+      dpWaveOuter.setAttribute('d', buildHarmonicPath(CX, CY, outerCfg, 96));
+      dpWaveArc.setAttribute('d', buildHarmonicPath(CX, CY, arcCfg, 96));
+      dpWaveArc.style.strokeDashoffset = `${(-phase * 34).toFixed(2)}`;
+      dpWaveArc.style.opacity = (0.38 + e * 0.34).toFixed(3);
+
+      // Rotate specular gradients as user scrolls
+      dpGradGold?.setAttribute('gradientTransform', `rotate(${(phase * 38).toFixed(2)} ${CX} ${CY})`);
+      dpGradEcho?.setAttribute('gradientTransform', `rotate(${(-phase * 28 + 120).toFixed(2)} ${CX} ${CY})`);
+      dpGradWhisper?.setAttribute('gradientTransform', `rotate(${(phase * 18 + 240).toFixed(2)} ${CX} ${CY})`);
+
+      // Crest-surfing orbital nodes bound strictly to scroll phase
+      const coreAngle = phase * 0.72 - 0.65;
+      placeWaveNode(dpNodeCore, CX, CY, coreAngle, coreCfg);
+      placeWaveNode(dpNodeCoreHalo, CX, CY, coreAngle, coreCfg);
+      if (dpNodeCoreHalo) {
+        dpNodeCoreHalo.setAttribute('r', (4.0 + e * 1.8).toFixed(2));
+        dpNodeCoreHalo.style.opacity = (0.42 + e * 0.48).toFixed(3);
+      }
+      placeWaveNode(dpNodeMid, CX, CY, -phase * 0.54 + 2.35, midCfg);
+      placeWaveNode(dpNodeOuter, CX, CY, phase * 0.36 + 4.15, outerCfg);
+
+      if (dpWaveAura) {
+        dpWaveAura.style.opacity = (0.24 + e * 0.50).toFixed(3);
+        dpWaveAura.style.transform = `scale(${(0.94 + e * 0.14).toFixed(3)})`;
+      }
     };
 
-    window.addEventListener(
-      'scroll',
-      () => {
-        if (!dpRaf) {
-          dpRaf = true;
-          requestAnimationFrame(updateDpWave);
+    if (prefersReducedMotion) {
+      // Static calm contour halo — no scroll listener, no animation loop
+      renderDpWave(72, 0);
+    } else {
+      let targetY = window.scrollY;
+      let smoothY = window.scrollY;
+      let lastEventY = window.scrollY;
+      let lastEventTime = performance.now();
+      let energyTarget = 0;
+      let energy = 0;
+      let rafId = null;
+      let isNearViewport = false;
+
+      const tickDpWave = () => {
+        smoothY += (targetY - smoothY) * 0.16;
+        energyTarget *= 0.87;
+        energy += (energyTarget - energy) * 0.2;
+
+        const isSettled =
+          Math.abs(targetY - smoothY) < 0.12 && energy < 0.004 && energyTarget < 0.004;
+
+        if (isSettled) {
+          smoothY = targetY;
+          energy = 0;
+          energyTarget = 0;
+          renderDpWave(smoothY, 0);
+          rafId = null;
+          return;
         }
-      },
-      { passive: true }
-    );
-    updateDpWave();
+
+        renderDpWave(smoothY, energy);
+        rafId = requestAnimationFrame(tickDpWave);
+      };
+
+      const startDpLoop = () => {
+        if (rafId === null) {
+          rafId = requestAnimationFrame(tickDpWave);
+        }
+      };
+
+      const onDpScroll = () => {
+        const now = performance.now();
+        const y = window.scrollY;
+        const dt = Math.max(8, now - lastEventTime);
+        const speed = Math.min(1, Math.abs(y - lastEventY) / dt / 2.2);
+
+        targetY = y;
+        lastEventY = y;
+        lastEventTime = now;
+
+        if (!isNearViewport) return;
+        energyTarget = Math.max(energyTarget, speed);
+        startDpLoop();
+      };
+
+      const dpContainer = dpWaveSvg.closest('.about-portrait-stage') || dpWaveSvg.closest('.perdp') || dpWaveSvg;
+      if ('IntersectionObserver' in window) {
+        const waveObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              const wasNear = isNearViewport;
+              isNearViewport = entry.isIntersecting;
+              if (isNearViewport && !wasNear) {
+                targetY = window.scrollY;
+                smoothY = targetY;
+                lastEventY = targetY;
+                lastEventTime = performance.now();
+                renderDpWave(smoothY, 0);
+              } else if (!isNearViewport && rafId !== null) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+                energy = 0;
+                energyTarget = 0;
+              }
+            });
+          },
+          { rootMargin: '220px 0px' }
+        );
+        waveObserver.observe(dpContainer);
+      } else {
+        isNearViewport = true;
+      }
+
+      window.addEventListener('scroll', onDpScroll, { passive: true });
+      renderDpWave(smoothY, 0);
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -818,5 +997,103 @@ document.addEventListener('DOMContentLoaded', () => {
         window.showToast?.(`Downloading ${name} APK...`, 'success');
       });
     });
+  }
+
+  /* ------------------------------------------------------------------------
+   * 14. Scroll-Travelling Harmonic Interference Wave (hero -> dark canvas)
+   * ---------------------------------------------------------------------- */
+  const horizonCap = document.getElementById('horizon-white-cap');
+  const horizonCrest = document.getElementById('horizon-gold-crest');
+  const horizonEcho = document.getElementById('horizon-echo-line');
+  const horizonWhisper = document.getElementById('horizon-whisper-line');
+  const horizonGlow = document.querySelector('.hero-horizon-glow');
+
+  if (horizonCap && horizonCrest && horizonEcho) {
+    const W = 1440;
+    const STEPS = 72;
+
+    const sampleWave = (yFn) => {
+      let d = '';
+      for (let i = 0; i <= STEPS; i++) {
+        const t = i / STEPS;
+        const x = t * W;
+        const y = yFn(t);
+        d += i === 0 ? `M ${x.toFixed(1)},${y.toFixed(1)}` : ` L ${x.toFixed(1)},${y.toFixed(1)}`;
+      }
+      return d;
+    };
+
+    const renderWave = (phase, energy) => {
+      // Primary asymmetric dual-crest harmonic S-wave
+      const primaryD = sampleWave((t) => {
+        const env = 0.25 + 0.75 * Math.sin(Math.PI * t);
+        const w1 = Math.sin(t * Math.PI * 2.15 + phase) * (18 + energy * 4);
+        const w2 = Math.sin(t * Math.PI * 4.1 - phase * 0.65 + 1.1) * 5.5;
+        return 44 + (w1 + w2) * env;
+      });
+
+      // Counter-phase interference ribbon crossing gently through the crest
+      const echoD = sampleWave((t) => {
+        const env = 0.2 + 0.8 * Math.sin(Math.PI * t);
+        const w1 = Math.sin(t * Math.PI * 2.6 - phase * 0.85 + 2.2) * (17 + energy * 3);
+        const w2 = Math.sin(t * Math.PI * 5.0 + phase * 0.5) * 4;
+        return 52 + (w1 + w2) * env;
+      });
+
+      // Whisper dashed acoustic contour trailing deeper on the dark side
+      const whisperD = sampleWave((t) => {
+        const env = 0.18 + 0.82 * Math.sin(Math.PI * t);
+        const w1 = Math.sin(t * Math.PI * 1.9 + phase * 0.6 + 0.7) * 14;
+        const w2 = Math.sin(t * Math.PI * 3.8 - phase * 0.4 + 2.6) * 4.5;
+        return 64 + (w1 + w2) * env;
+      });
+
+      horizonCrest.setAttribute('d', primaryD);
+      let capD = `M 0,0 L ${W},0`;
+      for (let i = STEPS; i >= 0; i--) {
+        const t = i / STEPS;
+        const env = 0.25 + 0.75 * Math.sin(Math.PI * t);
+        const w1 = Math.sin(t * Math.PI * 2.15 + phase) * (18 + energy * 4);
+        const w2 = Math.sin(t * Math.PI * 4.1 - phase * 0.65 + 1.1) * 5.5;
+        capD += ` L ${(t * W).toFixed(1)},${(44 + (w1 + w2) * env).toFixed(1)}`;
+      }
+      horizonCap.setAttribute('d', `${capD} Z`);
+      horizonEcho.setAttribute('d', echoD);
+      if (horizonWhisper) {
+        horizonWhisper.setAttribute('d', whisperD);
+        horizonWhisper.style.strokeDashoffset = `${(-phase * 18).toFixed(1)}`;
+      }
+
+      if (horizonGlow) {
+        const shiftX = (Math.sin(phase * 0.8) * 14).toFixed(1);
+        horizonGlow.style.transform = `translate3d(${shiftX}%, 0, 0)`;
+        horizonGlow.style.opacity = (0.72 + energy * 0.28).toFixed(3);
+      }
+    };
+
+    if (prefersReducedMotion) {
+      renderWave(0.25, 0);
+    } else {
+      let horizonRaf = false;
+      const updateHorizon = () => {
+        horizonRaf = false;
+        const vh = Math.max(1, window.innerHeight);
+        const p = Math.min(1.5, Math.max(0, window.scrollY / (vh * 0.75)));
+        renderWave(0.25 + p * 2.4, Math.sin(Math.min(1, p) * Math.PI));
+      };
+
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!horizonRaf) {
+            horizonRaf = true;
+            requestAnimationFrame(updateHorizon);
+          }
+        },
+        { passive: true }
+      );
+      window.addEventListener('resize', updateHorizon, { passive: true });
+      updateHorizon();
+    }
   }
 });
