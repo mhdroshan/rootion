@@ -448,6 +448,7 @@ body.no-scroll {
   text-align: center;
   font-size: 50px;
   font-weight: 800;
+  line-height: 1.5;
   margin: auto;
   padding: 5vh 0 8vh 0;
   color: #c2c2c2;
@@ -836,7 +837,14 @@ figure.snip1321.hover:after {
   z-index: 1;
 }
 
+.hero-heading {
+  margin: 0;
+  font-size: inherit;
+  line-height: normal;
+}
+
 .hero-solid-text {
+  display: block;
   font-size: 11vw;
   font-weight: 900;
   color: #1a1a1a;
@@ -848,6 +856,7 @@ figure.snip1321.hover:after {
 }
 
 .hero-outline-text {
+  display: block;
   font-size: 11vw;
   font-weight: 900;
   color: transparent;

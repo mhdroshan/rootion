@@ -1,0 +1,18 @@
+{
+  "name": "ro_otion — Mohammed Roshan M",
+  "short_name": "ro_otion",
+  "description": "Portfolio of Mohammed Roshan M (ro_otion), a web designer and AI creator in Kochi, Kerala crafting interactive websites, brand sites, and Android apps.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b0b0b",
+  "theme_color": "#e8cb00",
+  "icons": [
+    {
+      "src": "./src/r.png",
+      "sizes": "500x500",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
